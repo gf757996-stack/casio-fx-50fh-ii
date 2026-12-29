@@ -1,0 +1,3459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="fx-50FH II">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#14161a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<title>Casio fx-50FH II</title>
+<style>
+  :root {
+    --bg: #14161a;
+    --ochre: #784f0d;
+    --alpha: #a82034;
+    --teal: #0e5a3c;
+    --purple: #4d2c80;
+    --blue: #184785;
+    --dark-ink: #1a1c1f;
+    --hkeaa: #c93322;
+    --del-red: #d94b3b;
+    --lcd-ink: #141a14;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    background: radial-gradient(circle at 50% 28%, #22252b 0%, #14161a 62%, #0c0e11 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: max(6px, env(safe-area-inset-top, 0px));
+    padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(6px, env(safe-area-inset-left, 0px));
+    padding-right: max(6px, env(safe-area-inset-right, 0px));
+  }
+
+  /* =========================================================
+     PHOTOREALISTIC 100 : 202 HARDWARE CHASSIS
+     ========================================================= */
+  .chassis {
+    --max-calc-w: 382px;
+    width: min(
+      calc(100vw - max(12px, env(safe-area-inset-left, 0px) + env(safe-area-inset-right, 0px))),
+      var(--max-calc-w),
+      calc((100dvh - max(12px, env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px))) / 2.02)
+    );
+    aspect-ratio: 100 / 202;
+    container-type: inline-size;
+    position: relative;
+    background: transparent;
+    filter:
+      drop-shadow(0 26px 46px rgba(0, 0, 0, 0.78))
+      drop-shadow(0 6px 14px rgba(0, 0, 0, 0.62));
+  }
+  @media (min-width: 600px) and (min-height: 820px) {
+    .chassis { --max-calc-w: 465px; }
+  }
+
+  .body-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Subtle horizontal brushed-metal micro-texture over silver faceplate */
+  .brushed-grain {
+    position: absolute;
+    inset: 2.6cqw 2.6cqw 4.2cqw;
+    border-radius: 5cqw 5cqw 15cqw 15cqw / 5cqw 5cqw 12cqw 12cqw;
+    background-image:
+      repeating-linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        rgba(0, 0, 0, 0.025) 1px,
+        rgba(0, 0, 0, 0.025) 2px
+      );
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.7;
+  }
+
+  .faceplate {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 4.5cqw 0 6.2cqw;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .upper-deck {
+    padding: 0 5.6cqw;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* =========================================================
+     HEADER, DARK SMOKED SOLAR PANEL & H.K.E.A.A. STRIP
+     ========================================================= */
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 0.5cqw;
+    margin-bottom: 1.4cqw;
+  }
+
+  .brand-col {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.5cqw;
+  }
+
+  .casio-logo {
+    color: #141618;
+    font-weight: 900;
+    font-size: 4.65cqw;
+    letter-spacing: 0.11em;
+    line-height: 0.92;
+    transform: scaleX(1.07);
+    transform-origin: left center;
+  }
+
+  .model-id {
+    color: #1c1e21;
+    font-size: 3.55cqw;
+    font-weight: 700;
+    margin-top: 1.9cqw;
+    line-height: 1;
+  }
+  .model-id .it { font-style: italic; }
+  .model-id .rm {
+    font-style: normal;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    margin-left: 0.65cqw;
+    letter-spacing: 0.04em;
+  }
+
+  .solar-bezel {
+    background: linear-gradient(180deg, #5e605c 0%, #8e908b 100%);
+    padding: 0.55cqw;
+    border-radius: 1.25cqw;
+    box-shadow:
+      inset 0 0.45cqw 0.85cqw rgba(0, 0, 0, 0.58),
+      0 0.3cqw 0 rgba(255, 255, 255, 0.42);
+  }
+
+  .solar-panel {
+    width: 39.5cqw;
+    height: 11.2cqw;
+    border-radius: 0.8cqw;
+    background: linear-gradient(166deg, #2e2823 0%, #231e1a 52%, #181411 100%);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0.65cqw 1.35cqw rgba(0, 0, 0, 0.8);
+  }
+  .solar-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(124deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 40%, transparent 41%);
+    pointer-events: none;
+  }
+  .solar-cell { border-right: 0.28cqw solid rgba(150, 132, 118, 0.16); }
+  .solar-cell:last-child { border-right: none; }
+
+  .approved-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0.5cqw;
+    margin-bottom: 1.55cqw;
+  }
+
+  .hkeaa-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1.0cqw;
+  }
+
+  .red-bars {
+    display: flex;
+    gap: 0.5cqw;
+    align-items: center;
+  }
+  .red-bar {
+    width: 0.72cqw;
+    height: 2.1cqw;
+    background: var(--hkeaa);
+    border-radius: 0.1cqw;
+  }
+  .red-bar.wide { width: 2.15cqw; }
+
+  .hkeaa-text {
+    color: var(--hkeaa);
+    font-size: 2.15cqw;
+    font-weight: 800;
+    letter-spacing: 0.015em;
+  }
+
+  .super-fx {
+    color: #1c1f23;
+    font-size: 2.15cqw;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.02em;
+  }
+
+  /* =========================================================
+     COMPACT DARK OLIVE-GREY-GREEN REFLECTIVE STN LCD
+     ========================================================= */
+  .lcd-well {
+    background: linear-gradient(180deg, #6b6e68 0%, #9c9e98 100%);
+    padding: 0.85cqw;
+    border-radius: 1.9cqw 1.9cqw 2.4cqw 2.4cqw;
+    margin-bottom: 5.8cqw;
+    box-shadow:
+      inset 0 0.6cqw 1.2cqw rgba(0, 0, 0, 0.48),
+      0 0.35cqw 0 rgba(255, 255, 255, 0.52);
+  }
+
+  .lcd-frame {
+    background: linear-gradient(180deg, #2d312d 0%, #3d423d 100%);
+    padding: 0.55cqw;
+    border-radius: 1.3cqw 1.3cqw 1.7cqw 1.7cqw;
+    box-shadow: inset 0 0.35cqw 0.7cqw rgba(0, 0, 0, 0.72);
+  }
+
+  .lcd {
+    background: linear-gradient(180deg, #9ea793 0%, #929b88 54%, #87907d 100%);
+    border-radius: 0.9cqw 0.9cqw 1.3cqw 1.3cqw;
+    padding: 1.35cqw 2.2cqw 1.55cqw;
+    height: 22.6cqw;
+    color: var(--lcd-ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow:
+      inset 0 1.05cqw 1.8cqw rgba(16, 22, 16, 0.38),
+      inset 0.6cqw 0 1.1cqw rgba(16, 22, 16, 0.22),
+      inset -0.4cqw 0 0.8cqw rgba(16, 22, 16, 0.14);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lcd.power-off > * { opacity: 0 !important; }
+
+  .lcd::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(124deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 36%, transparent 37%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .lcd::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(16, 22, 16, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16, 22, 16, 0.035) 1px, transparent 1px);
+    background-size: 2.2px 2.2px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Fixed 7-slot status bar */
+  .lcd-status {
+    display: grid;
+    grid-template-columns: 4.4cqw 3.6cqw 8.2cqw 13.2cqw 5.6cqw 8.2cqw 1fr;
+    align-items: center;
+    height: 3.1cqw;
+    font-size: 2.05cqw;
+    font-weight: 800;
+    z-index: 1;
+    gap: 0.45cqw;
+  }
+  .st-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.85cqw;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .st-slot.right { justify-content: flex-end; }
+  .st-pill { padding: 0.18cqw 0.7cqw; border-radius: 0.3cqw; }
+  .st-pill.box { background: var(--lcd-ink); color: #9ea793; }
+
+  /* Line 1: Crisp dot-matrix */
+  .lcd-line1-wrap {
+    display: flex;
+    align-items: center;
+    height: 6.4cqw;
+    z-index: 1;
+    gap: 0.45cqw;
+  }
+  .scroll-ind {
+    font-size: 1.95cqw;
+    font-weight: 900;
+    opacity: 0;
+    width: 1.9cqw;
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .scroll-ind.on { opacity: 0.85; }
+
+  .lcd-line1 {
+    flex: 1;
+    position: relative;
+    font-family: "Courier New", Courier, "Lucida Console", monospace;
+    font-weight: 700;
+    font-size: 4.85cqw;
+    line-height: 1;
+    white-space: pre;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.03em;
+  }
+  .lcd-line1::-webkit-scrollbar { display: none; }
+
+  .cur {
+    display: inline-block;
+    width: 0.48em;
+    height: 0.9em;
+    background: var(--lcd-ink);
+    animation: curBlink 0.9s steps(1) infinite;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .cur.ins { width: 0.48cqw; }
+  @keyframes curBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.05; }
+  }
+
+  /* Line 2: Variable label + Tall crisp SVG 7-segment */
+  .lcd-line2-wrap {
+    height: 10.2cqw;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.9cqw;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .lcd-var-lbl {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: 800;
+    font-size: 3.15cqw;
+    line-height: 1;
+    align-self: flex-start;
+    padding-top: 0.45cqw;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .lcd-line2 {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+  .lcd-line2.text-mode {
+    justify-content: flex-start;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: 700;
+    font-size: 3.95cqw;
+    letter-spacing: 0.015em;
+  }
+  .seg-svg {
+    height: 98%;
+    max-width: 100%;
+    display: block;
+  }
+
+  /* =========================================================
+     TOP GUNMETAL PEBBLES + DARK CHARCOAL REPLAY DISC
+     ========================================================= */
+  .control-cluster {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: auto auto;
+    gap: 2.35cqw 1.45cqw;
+    align-items: end;
+    margin-bottom: 1.55cqw;
+  }
+
+  /* Subtle arc hugging REPLAY */
+  .ctrl-shift { transform: translateY(-1.2cqw); }
+  .ctrl-alpha { transform: translateY(0.65cqw); }
+  .ctrl-mode  { transform: translateY(0.65cqw); }
+  .ctrl-on    { transform: translateY(-1.2cqw); }
+
+  .replay-slot {
+    grid-column: 3 / 5;
+    grid-row: 1 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .replay-ring {
+    width: 26.8cqw;
+    height: 25.4cqw;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #7e807b 0%, #b7b8b3 100%);
+    padding: 1.05cqw;
+    box-shadow:
+      inset 0 0.7cqw 1.3cqw rgba(0, 0, 0, 0.44),
+      0 0.35cqw 0 rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .replay-pad {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 45%, rgba(255,255,255,0.09) 0%, rgba(0,0,0,0.08) 62%, rgba(0,0,0,0.22) 100%),
+      linear-gradient(180deg, #525558 0%, #434649 54%, #35383b 100%);
+    border: 0.24cqw solid #232528;
+    box-shadow:
+      0 0 0 0.35cqw rgba(10, 12, 14, 0.82),
+      0 0.65cqw 1.1cqw rgba(0, 0, 0, 0.45),
+      inset 0 0.4cqw 0.65cqw rgba(255, 255, 255, 0.18),
+      inset 0 -0.45cqw 0.75cqw rgba(0, 0, 0, 0.42);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .replay-txt {
+    font-size: 1.9cqw;
+    font-weight: 800;
+    color: #202225;
+    letter-spacing: 0.06em;
+    pointer-events: none;
+    text-shadow: 0 0.18cqw 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .dpad {
+    position: absolute;
+    background: transparent;
+    border: none;
+    color: #24272a;
+    font-size: 2.15cqw;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    text-shadow: 0 0.16cqw 0 rgba(255, 255, 255, 0.15);
+  }
+  .dpad:active { color: #0e1012; }
+  .dpad-u { top: 0.5cqw; left: 50%; transform: translateX(-50%); width: 8.8cqw; height: 6.0cqw; }
+  .dpad-u:active { transform: translateX(-50%) scale(0.88); }
+  .dpad-d { bottom: 0.5cqw; left: 50%; transform: translateX(-50%); width: 8.8cqw; height: 6.0cqw; }
+  .dpad-d:active { transform: translateX(-50%) scale(0.88); }
+  .dpad-l { left: 0.5cqw; top: 50%; transform: translateY(-50%); width: 6.0cqw; height: 8.8cqw; }
+  .dpad-l:active { transform: translateY(-50%) scale(0.88); }
+  .dpad-r { right: 0.5cqw; top: 50%; transform: translateY(-50%); width: 6.0cqw; height: 8.8cqw; }
+  .dpad-r:active { transform: translateY(-50%) scale(0.88); }
+
+  /* =========================================================
+     HIGH-CONTRAST SILKSCREEN LABELS & CASIO BRACKETS
+     ========================================================= */
+  .kw {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: relative;
+  }
+
+  .lbls {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 3.15cqw;
+    padding: 0 0.08cqw 0.42cqw;
+    line-height: 1;
+    gap: 0.2cqw;
+  }
+  .lbls-ctrl {
+    height: 3.05cqw;
+    justify-content: center;
+    gap: 0.4cqw;
+    padding: 0 0 0.5cqw;
+  }
+  .lbls-3 {
+    gap: 0.1cqw;
+    padding: 0 0 0.42cqw;
+  }
+  .lbls-3 span {
+    font-size: 1.72cqw;
+    letter-spacing: -0.04em;
+  }
+  .lbls-num {
+    height: 3.55cqw;
+    padding: 0 0.2cqw 0.5cqw;
+  }
+
+  .sub-lbls {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 2.95cqw;
+    padding: 0.52cqw 0.12cqw 0;
+    line-height: 1;
+  }
+
+  .ls { font-size: 1.98cqw; font-weight: 800; color: var(--ochre); white-space: nowrap; letter-spacing: -0.02em; }
+  .la { font-size: 1.98cqw; font-weight: 800; color: var(--alpha); white-space: nowrap; margin-left: auto; letter-spacing: -0.02em; }
+  .lt { font-size: 1.88cqw; font-weight: 800; color: var(--teal); white-space: nowrap; letter-spacing: -0.03em; }
+  .lp { font-size: 1.88cqw; font-weight: 800; color: var(--purple); white-space: nowrap; letter-spacing: -0.02em; }
+  .lb { font-size: 1.9cqw; font-weight: 800; color: var(--blue); white-space: nowrap; letter-spacing: -0.02em; }
+  .ld { font-size: 1.92cqw; font-weight: 800; color: var(--dark-ink); white-space: nowrap; letter-spacing: -0.02em; }
+  .lc { margin: 0 auto; }
+  .it { font-style: italic; }
+
+  .brk-t {
+    border-top: 0.24cqw solid currentColor;
+    border-left: 0.24cqw solid currentColor;
+    border-right: 0.24cqw solid currentColor;
+    padding: 0.12cqw 0.5cqw 0;
+    border-radius: 0.28cqw 0.28cqw 0 0;
+  }
+  .brk-b {
+    border-bottom: 0.24cqw solid currentColor;
+    border-left: 0.24cqw solid currentColor;
+    border-right: 0.24cqw solid currentColor;
+    padding: 0 0.5cqw 0.12cqw;
+    border-radius: 0 0 0.28cqw 0.28cqw;
+  }
+
+  /* =========================================================
+     PHOTOREALISTIC DARK MATTE CASIO KEYS + KEY-WELLS
+     ========================================================= */
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.04s ease, box-shadow 0.04s ease, filter 0.08s ease;
+    padding: 0;
+    position: relative;
+  }
+  .btn:hover { filter: brightness(1.07); }
+
+  /* 1. Top 4 Dark Gunmetal Pebble Control Keys */
+  .btn-ctrl {
+    width: 12.2cqw;
+    height: 7.4cqw;
+    margin: 0 auto;
+    border-radius: 50% / 48%;
+    background: linear-gradient(180deg, #5c5f62 0%, #4b4e51 54%, #3d4043 100%);
+    border: 0.22cqw solid #25272a;
+    box-shadow:
+      0 0 0 0.35cqw rgba(10, 12, 14, 0.85),
+      0 0.55cqw 0.85cqw rgba(0, 0, 0, 0.42),
+      inset 0 0.32cqw 0.45cqw rgba(255, 255, 255, 0.22),
+      inset 0 -0.35cqw 0.5cqw rgba(0, 0, 0, 0.42);
+  }
+  .btn-ctrl:active {
+    box-shadow:
+      0 0 0 0.35cqw rgba(10, 12, 14, 0.88),
+      0 0.15cqw 0.3cqw rgba(0, 0, 0, 0.42),
+      inset 0 0.25cqw 0.45cqw rgba(0, 0, 0, 0.45);
+  }
+  .btn-ctrl.arc-l1 { transform: rotate(6deg); }
+  .btn-ctrl.arc-l1:active { transform: rotate(6deg) translateY(0.32cqw); }
+  .btn-ctrl.arc-l2 { transform: rotate(8deg); }
+  .btn-ctrl.arc-l2:active { transform: rotate(8deg) translateY(0.32cqw); }
+  .btn-ctrl.arc-r2 { transform: rotate(-8deg); }
+  .btn-ctrl.arc-r2:active { transform: rotate(-8deg) translateY(0.32cqw); }
+  .btn-ctrl.arc-r1 { transform: rotate(-6deg); }
+  .btn-ctrl.arc-r1:active { transform: rotate(-6deg) translateY(0.32cqw); }
+
+  /* 2. Deep Warm Matte Burnt-Orange / Terracotta Prog & FMLA Keys */
+  .btn-orange {
+    width: 100%;
+    height: 6.8cqw;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #cc682b 0%, #b8561e 54%, #a14615 100%);
+    border: 0.22cqw solid #6b2d0c;
+    color: #f6f4f0;
+    font-size: 2.95cqw;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    text-shadow: 0 0.2cqw 0.3cqw rgba(70, 22, 0, 0.45);
+    box-shadow:
+      0 0 0 0.35cqw rgba(10, 12, 14, 0.85),
+      0 0.55cqw 0.85cqw rgba(0, 0, 0, 0.42),
+      inset 0 0.32cqw 0.45cqw rgba(255, 215, 180, 0.28),
+      inset 0 -0.3cqw 0.45cqw rgba(72, 24, 0, 0.45);
+  }
+  .btn-orange:active {
+    transform: translateY(0.32cqw);
+    box-shadow:
+      0 0 0 0.35cqw rgba(10, 12, 14, 0.88),
+      0 0.15cqw 0.3cqw rgba(0, 0, 0, 0.42),
+      inset 0 0.22cqw 0.4cqw rgba(70, 22, 0, 0.5);
+  }
+
+  /* 3. Deep Matte Charcoal-Black Full-Pill Scientific Keys */
+  .btn-sci {
+    width: 100%;
+    height: 6.8cqw;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #36393d 0%, #222428 54%, #16181b 100%);
+    border: 0.22cqw solid #0f1113;
+    color: #f2f4f6;
+    font-size: 3.2cqw;
+    font-weight: 600;
+    box-shadow:
+      0 0 0 0.35cqw rgba(10, 12, 14, 0.85),
+      0 0.55cqw 0.85cqw rgba(0, 0, 0, 0.45),
+      inset 0 0.3cqw 0.42cqw rgba(255, 255, 255, 0.14),
+      inset 0 -0.3cqw 0.45cqw rgba(0, 0, 0, 0.55);
+  }
+  .btn-sci:active {
+    transform: translateY(0.32cqw);
+    box-shadow:
+      0 0 0 0.35cqw rgba(10, 12, 14, 0.88),
+      0 0.15cqw 0.3cqw rgba(0, 0, 0, 0.45),
+      inset 0 0.22cqw 0.4cqw rgba(0, 0, 0, 0.6);
+  }
+  .btn-sci.txt-sm { font-size: 2.85cqw; font-weight: 700; }
+
+  /* Dense 3 x 6 Scientific Grid */
+  .sci-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.45cqw 1.45cqw;
+  }
+
+  /* Lower Tapered 4 x 5 Numeric & Operator Deck */
+  .lower-deck {
+    margin-top: 2.2cqw;
+    padding: 0 7.6cqw;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .num-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.75cqw 1.75cqw;
+  }
+
+  /* 4. Rich Matte Obsidian-Black Chunky Shield Numeric Keys */
+  .btn-num {
+    width: 100%;
+    height: 10.4cqw;
+    border-radius: 1.6cqw 1.6cqw 3.8cqw 3.8cqw / 1.6cqw 1.6cqw 4.6cqw 4.6cqw;
+    background: linear-gradient(180deg, #2d2f33 0%, #1a1c1f 54%, #121417 100%);
+    border: 0.24cqw solid #0b0c0e;
+    color: #f7f8fa;
+    font-size: 5.0cqw;
+    font-weight: 700;
+    box-shadow:
+      0 0 0 0.36cqw rgba(10, 12, 14, 0.88),
+      0 0.65cqw 1.0cqw rgba(0, 0, 0, 0.5),
+      inset 0 0.34cqw 0.48cqw rgba(255, 255, 255, 0.13),
+      inset 0 -0.35cqw 0.52cqw rgba(0, 0, 0, 0.62);
+  }
+  .btn-num:active {
+    transform: translateY(0.36cqw);
+    box-shadow:
+      0 0 0 0.36cqw rgba(10, 12, 14, 0.9),
+      0 0.18cqw 0.35cqw rgba(0, 0, 0, 0.5),
+      inset 0 0.25cqw 0.45cqw rgba(0, 0, 0, 0.68);
+  }
+
+  .btn-delac {
+    color: var(--del-red);
+    font-size: 4.1cqw;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .btn-smtxt {
+    font-size: 3.75cqw;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .btn-op {
+    font-size: 5.45cqw;
+    font-weight: 600;
+  }
+
+  .sup { font-size: 0.65em; vertical-align: super; line-height: 0; }
+  .sub { font-size: 0.65em; vertical-align: sub; line-height: 0; }
+  .math-it { font-style: italic; font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+
+  /* =========================================================
+     PRGM EDITOR MODAL
+     ========================================================= */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 12, 16, 0.88);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-width: 390px;
+    height: min(84dvh, 560px);
+    background: #1f2228;
+    border: 1px solid #3a3f4a;
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    color: #e5e7eb;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .m-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .m-tab {
+    background: #2b303a;
+    border: 1px solid #434a58;
+    color: #cbd5e1;
+    padding: 6px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .m-tab.active {
+    background: #9ea793;
+    color: var(--lcd-ink);
+    border-color: #9ea793;
+  }
+  .m-text {
+    flex: 1;
+    width: 100%;
+    background: #9ea793;
+    color: var(--lcd-ink);
+    font-family: "Courier New", Courier, monospace;
+    font-weight: 700;
+    font-size: 16px;
+    border: 2px solid #525965;
+    border-radius: 7px;
+    padding: 8px;
+    resize: none;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .m-toks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 8px 0;
+  }
+  .m-tok {
+    background: #2e333d;
+    border: 1px solid #474f5e;
+    color: #f1f5f9;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .m-acts {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+  }
+  .m-act {
+    padding: 9px;
+    border-radius: 7px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .m-save { background: #3b82f6; color: #fff; }
+  .m-run { background: #22c55e; color: #052e16; }
+  .m-close { background: #4b5563; color: #fff; }
+
+  /* =========================================================
+     INSTALL AS APP PILL & GUIDE MODAL
+     ========================================================= */
+  .install-pill {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(28, 31, 37, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 5px 7px 5px 11px;
+    color: #f3f4f6;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+  .install-pill.hidden { display: none !important; }
+  @media (display-mode: standalone) {
+    .install-pill { display: none !important; }
+  }
+  .install-btn {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .install-dismiss {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #cbd5e1;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .install-card {
+    width: 100%;
+    max-width: 340px;
+    background: #1f2228;
+    border: 1px solid #3a3f4a;
+    border-radius: 16px;
+    padding: 18px;
+    color: #e5e7eb;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+  }
+  .install-card h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #f9fafb;
+  }
+  .install-steps {
+    margin: 0 0 14px;
+    padding-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #d1d5db;
+  }
+  .install-steps li { margin-bottom: 6px; }
+  .install-note {
+    font-size: 12px;
+    color: #9ca3af;
+    margin: 0 0 14px;
+    line-height: 1.45;
+  }
+  .install-close {
+    width: 100%;
+    padding: 10px;
+    border-radius: 9px;
+    border: none;
+    background: #3b82f6;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="chassis">
+
+  <!-- Photorealistic 100:202 Hardware Silhouette SVG -->
+  <svg class="body-svg" viewBox="0 0 100 202" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <!-- Deep matte graphite-black outer structural casing -->
+      <linearGradient id="outerShell" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#282a2e"/>
+        <stop offset="16%" stop-color="#1d1f22"/>
+        <stop offset="82%" stop-color="#141618"/>
+        <stop offset="100%" stop-color="#222428"/>
+      </linearGradient>
+
+      <!-- Warm brushed pewter / titanium silver faceplate -->
+      <linearGradient id="silverFace" x1="0.15" y1="0" x2="0.85" y2="1">
+        <stop offset="0%" stop-color="#c8c9c3"/>
+        <stop offset="32%" stop-color="#bcbdb7"/>
+        <stop offset="70%" stop-color="#aeafaa"/>
+        <stop offset="100%" stop-color="#9e9f9a"/>
+      </linearGradient>
+
+      <!-- Soft ambient depth above the molded concave ridge -->
+      <linearGradient id="upperShade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+        <stop offset="76%" stop-color="#9a9b95" stop-opacity="0.06"/>
+        <stop offset="100%" stop-color="#585a55" stop-opacity="0.22"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Outer matte graphite-black casing: squarer top corners (~6cqw), straight upper sides, tapered lower sides, sturdy U-bottom -->
+    <path
+      d="M 8.5,1.2
+         Q 50,0.4 91.5,1.2
+         C 96.5,1.4 98.8,3.8 99.0,8.8
+         L 99.0,104
+         C 99.0,132 97.6,160 96.4,180
+         C 95.6,192.2 87.5,199.6 72.5,200.6
+         Q 50,201.8 27.5,200.6
+         C 12.5,199.6 4.4,192.2 3.6,180
+         C 2.4,160 1.0,132 1.0,104
+         L 1.0,8.8
+         C 1.2,3.8 3.5,1.4 8.5,1.2 Z"
+      fill="url(#outerShell)"
+      stroke="rgba(255,255,255,0.14)"
+      stroke-width="0.45"
+    />
+
+    <!-- Warm brushed pewter-silver faceplate: ~2.5cqw frame at top/upper sides, widening to ~4.8cqw along lower sides & ~3.8cqw at bottom chin -->
+    <path
+      d="M 9.8,3.6
+         Q 50,2.8 90.2,3.6
+         C 94.4,3.8 96.4,5.8 96.6,10.0
+         L 96.6,96
+         C 96.6,114 93.8,144 92.0,176
+         C 91.2,188.2 83.6,195.8 70.0,196.8
+         Q 50,197.8 30.0,196.8
+         C 16.4,195.8 8.8,188.2 8.0,176
+         C 6.2,144 3.4,114 3.4,96
+         L 3.4,10.0
+         C 3.6,5.8 5.6,3.8 9.8,3.6 Z"
+      fill="url(#silverFace)"
+      stroke="rgba(255,255,255,0.42)"
+      stroke-width="0.4"
+    />
+
+    <!-- Upper display head recessed shading -->
+    <path
+      d="M 9.8,3.9
+         Q 50,3.1 90.2,3.9
+         C 94.1,4.1 96.1,6.0 96.3,10.0
+         L 96.3,54.8
+         Q 50,59.4 3.7,54.8
+         L 3.7,10.0
+         C 3.9,6.0 5.9,4.1 9.8,3.9 Z"
+      fill="url(#upperShade)"
+    />
+
+    <!-- Molded concave 3D step/ridge directly below the LCD -->
+    <path
+      d="M 3.6,55.0 Q 50,59.6 96.4,55.0"
+      fill="none"
+      stroke="rgba(68, 70, 66, 0.42)"
+      stroke-width="0.6"
+    />
+    <path
+      d="M 3.6,55.6 Q 50,60.2 96.4,55.6"
+      fill="none"
+      stroke="rgba(255, 255, 255, 0.52)"
+      stroke-width="0.5"
+    />
+  </svg>
+  <div class="brushed-grain" aria-hidden="true"></div>
+
+  <div class="faceplate">
+    <div class="upper-deck">
+
+      <!-- Header & Dark Smoked Solar Panel -->
+      <div class="header-row">
+        <div class="brand-col">
+          <div class="casio-logo">CASIO</div>
+          <div class="model-id"><span class="it">fx-50FH</span><span class="rm">II</span></div>
+        </div>
+        <div class="solar-bezel">
+          <div class="solar-panel" aria-hidden="true">
+            <div class="solar-cell"></div>
+            <div class="solar-cell"></div>
+            <div class="solar-cell"></div>
+            <div class="solar-cell"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- H.K.E.A.A. APPROVED + SUPER-FX PLUS -->
+      <div class="approved-row">
+        <div class="hkeaa-wrap">
+          <div class="red-bars" aria-hidden="true">
+            <span class="red-bar"></span>
+            <span class="red-bar"></span>
+            <span class="red-bar"></span>
+            <span class="red-bar"></span>
+            <span class="red-bar wide"></span>
+          </div>
+          <span class="hkeaa-text">H.K.E.A.A. APPROVED</span>
+        </div>
+        <span class="super-fx">SUPER-FX PLUS</span>
+      </div>
+
+      <!-- Compact Deeply Recessed Dark Olive STN LCD -->
+      <div class="lcd-well">
+        <div class="lcd-frame">
+          <div class="lcd" id="lcdRoot">
+            <div class="lcd-status">
+              <div class="st-slot" id="slot-SA"></div>
+              <div class="st-slot" id="slot-M"></div>
+              <div class="st-slot" id="slot-SR"></div>
+              <div class="st-slot" id="slot-MODE"></div>
+              <div class="st-slot" id="slot-ANG"></div>
+              <div class="st-slot" id="slot-FMT"></div>
+              <div class="st-slot right" id="slot-DISP"></div>
+            </div>
+            <div class="lcd-line1-wrap">
+              <span class="scroll-ind" id="scL">◀</span>
+              <div class="lcd-line1" id="lcdL1"></div>
+              <span class="scroll-ind" id="scR">▶</span>
+            </div>
+            <div class="lcd-line2-wrap">
+              <div class="lcd-var-lbl" id="lcdVarLbl"></div>
+              <div class="lcd-line2" id="lcdL2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Dark Gunmetal Control Cluster + Circular REPLAY Rocker -->
+      <div class="control-cluster">
+        <div class="kw ctrl-shift">
+          <div class="lbls lbls-ctrl"><span class="ls">SHIFT</span></div>
+          <button class="btn btn-ctrl arc-l1" data-act="shift" aria-label="SHIFT"></button>
+        </div>
+        <div class="kw ctrl-alpha">
+          <div class="lbls lbls-ctrl"><span class="la" style="margin-left:0;">ALPHA</span></div>
+          <button class="btn btn-ctrl arc-l2" data-act="alpha" aria-label="ALPHA"></button>
+        </div>
+
+        <div class="replay-slot">
+          <div class="replay-ring">
+            <div class="replay-pad">
+              <button class="dpad dpad-u" data-act="up" aria-label="Up">&#9650;</button>
+              <button class="dpad dpad-d" data-act="down" aria-label="Down">&#9660;</button>
+              <button class="dpad dpad-l" data-act="left" aria-label="Left">&#9668;</button>
+              <button class="dpad dpad-r" data-act="right" aria-label="Right">&#9658;</button>
+              <span class="replay-txt">REPLAY</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kw ctrl-mode">
+          <div class="lbls lbls-ctrl"><span class="ld">MODE</span><span class="ls">SETUP</span></div>
+          <button class="btn btn-ctrl arc-r2" data-act="mode" aria-label="MODE SETUP"></button>
+        </div>
+        <div class="kw ctrl-on">
+          <div class="lbls lbls-ctrl"><span class="ld">ON</span></div>
+          <button class="btn btn-ctrl arc-r1" data-act="on" aria-label="ON"></button>
+        </div>
+
+        <!-- Row 1 Left: Matte Burnt-Orange Prog & FMLA -->
+        <div class="kw">
+          <div class="lbls"><span class="ls lc">EXIT</span></div>
+          <button class="btn btn-orange" data-key="PROG">Prog</button>
+        </div>
+        <div class="kw">
+          <div class="lbls"></div>
+          <button class="btn btn-orange" data-key="FMLA">FMLA</button>
+        </div>
+
+        <!-- Row 1 Right: Matte Charcoal-Black x^-1 & x^3 -->
+        <div class="kw">
+          <div class="lbls"><span class="ls it">x!</span><span class="lt">LOGIC</span></div>
+          <button class="btn btn-sci" data-key="INV"><span class="math-it">x</span><span class="sup">-1</span></button>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="ls lc">³√</span></div>
+          <button class="btn btn-sci" data-key="CUBE"><span class="math-it">x</span><span class="sup">3</span></button>
+        </div>
+      </div>
+
+      <!-- Dense 3 x 6 Scientific Matte Black Pill Grid -->
+      <div class="sci-grid">
+        <!-- Row 1 -->
+        <div class="kw">
+          <div class="lbls"><span class="ls lc">d/c</span></div>
+          <button class="btn btn-sci txt-sm" data-key="FRAC">a<span class="sup">b</span>/<span class="sub">c</span></button>
+        </div>
+        <div class="kw">
+          <div class="lbls"></div>
+          <button class="btn btn-sci" data-key="SQRT">&#8730;</button>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="lt lc">DEC</span></div>
+          <button class="btn btn-sci" data-key="SQR"><span class="math-it">x</span><span class="sup">2</span></button>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="ls">ˣ√</span><span class="lt">HEX</span></div>
+          <button class="btn btn-sci" data-key="POW">^</button>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="ls">10<span class="sup">x</span></span><span class="lt">BIN</span></div>
+          <button class="btn btn-sci txt-sm" data-key="LOG">log</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-3"><span class="ls">e<span class="sup">x</span></span><span class="lt">OCT</span><span class="la it" style="margin-left:0;">e</span></div>
+          <button class="btn btn-sci txt-sm" data-key="LN">ln</button>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="kw">
+          <div class="lbls"><span class="lp brk-t">∠</span><span class="la">A</span></div>
+          <button class="btn btn-sci txt-sm" data-key="NEG">(&minus;)</button>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="ls">&larr;</span><span class="la">B</span></div>
+          <button class="btn btn-sci txt-sm" data-key="DMS">&deg;&prime;&Prime;</button>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="la">C</span></div>
+          <button class="btn btn-sci txt-sm" data-key="HYP">hyp</button>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="ls">sin<span class="sup">-1</span></span><span class="la">D</span></div>
+          <button class="btn btn-sci txt-sm" data-key="SIN">sin</button>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="ls">cos<span class="sup">-1</span></span><span class="la">E</span></div>
+          <button class="btn btn-sci txt-sm" data-key="COS">cos</button>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="ls">tan<span class="sup">-1</span></span><span class="la">F</span></div>
+          <button class="btn btn-sci txt-sm" data-key="TAN">tan</button>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="kw">
+          <div class="lbls"><span class="ls lc">STO</span></div>
+          <button class="btn btn-sci txt-sm" data-key="RCL">RCL</button>
+          <div class="sub-lbls"></div>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="ls">&larr;</span><span class="lp it">i</span></div>
+          <button class="btn btn-sci txt-sm" data-key="ENG">ENG</button>
+          <div class="sub-lbls"></div>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="ls lc">%</span></div>
+          <button class="btn btn-sci" data-key="LPAREN">(</button>
+          <div class="sub-lbls"><span class="lp lc brk-b">arg</span></div>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="ls">Abs</span><span class="la">X</span></div>
+          <button class="btn btn-sci" data-key="RPAREN">)</button>
+          <div class="sub-lbls"></div>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="ls">;</span><span class="la">Y</span></div>
+          <button class="btn btn-sci" data-key="COMMA">,</button>
+          <div class="sub-lbls"><span class="lp lc brk-b">conj</span></div>
+        </div>
+        <div class="kw">
+          <div class="lbls"><span class="ls">M&minus;</span><span class="la">M</span></div>
+          <button class="btn btn-sci txt-sm" data-key="MPLUS">M+</button>
+          <div class="sub-lbls"><span class="lb">DT</span><span class="ls">CL</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Lower 4 x 5 Obsidian-Black Chunky Shield Numeric & Operator Keypad -->
+    <div class="lower-deck">
+      <div class="num-grid">
+        <!-- Row 1 -->
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="ls lc">CONST</span></div>
+          <button class="btn btn-num" data-key="7">7</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"></div>
+          <button class="btn btn-num" data-key="8">8</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="ls lc">CLR</span></div>
+          <button class="btn btn-num" data-key="9">9</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="ls lc">INS</span></div>
+          <button class="btn btn-num btn-delac" data-key="DEL">DEL</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="ls lc">OFF</span></div>
+          <button class="btn btn-num btn-delac" data-key="AC">AC</button>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="kw">
+          <div class="lbls lbls-num"></div>
+          <button class="btn btn-num" data-key="4">4</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"></div>
+          <button class="btn btn-num" data-key="5">5</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"></div>
+          <button class="btn btn-num" data-key="6">6</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="ls lc">nPr</span></div>
+          <button class="btn btn-num btn-op" data-key="MUL">&times;</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="ls lc">nCr</span></div>
+          <button class="btn btn-num btn-op" data-key="DIV">&divide;</button>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="lb lc brk-t">S-SUM</span></div>
+          <button class="btn btn-num" data-key="1">1</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="lb lc brk-t">S-VAR</span></div>
+          <button class="btn btn-num" data-key="2">2</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="ld lc brk-t">P-CMD</span></div>
+          <button class="btn btn-num" data-key="3">3</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="lp brk-t">▶r∠θ</span><span class="ls">Pol(</span></div>
+          <button class="btn btn-num btn-op" data-key="ADD">+</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="lp brk-t">▶a+bi</span><span class="ls">Rec(</span></div>
+          <button class="btn btn-num btn-op" data-key="SUB">&minus;</button>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="ls lc">Rnd</span></div>
+          <button class="btn btn-num" data-key="0">0</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="ls lc">Ran#</span></div>
+          <button class="btn btn-num" data-key="DOT">&bull;</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="ls lc">&pi;</span></div>
+          <button class="btn btn-num btn-smtxt" data-key="EXP">EXP</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="ls lc">DRG&#9658;</span></div>
+          <button class="btn btn-num btn-smtxt" data-key="ANS">Ans</button>
+        </div>
+        <div class="kw">
+          <div class="lbls lbls-num"><span class="lp lc brk-t">Re⇔Im</span></div>
+          <button class="btn btn-num btn-smtxt" data-key="EXE">EXE</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRGM Editor Modal -->
+<div class="modal-bg" id="progModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span>PRGM Edit (fx-50FH II)</span>
+      <span id="progBytes" style="font-size:11px; color:#9ca3af;">0 bytes</span>
+    </div>
+    <div class="m-tabs" id="progTabs">
+      <button class="m-tab active" data-slot="1">P1</button>
+      <button class="m-tab" data-slot="2">P2</button>
+      <button class="m-tab" data-slot="3">P3</button>
+      <button class="m-tab" data-slot="4">P4</button>
+    </div>
+    <textarea class="m-text" id="progText" spellcheck="false"></textarea>
+    <div class="m-toks" id="progToks">
+      <button class="m-tok" data-t="?">?</button>
+      <button class="m-tok" data-t="→">→</button>
+      <button class="m-tok" data-t=":">:</button>
+      <button class="m-tok" data-t="◢">◢</button>
+      <button class="m-tok" data-t="⇒">⇒</button>
+      <button class="m-tok" data-t="=">=</button>
+      <button class="m-tok" data-t="≠">≠</button>
+      <button class="m-tok" data-t="≥">≥</button>
+      <button class="m-tok" data-t="≤">≤</button>
+      <button class="m-tok" data-t="If ">If</button>
+      <button class="m-tok" data-t="Then ">Then</button>
+      <button class="m-tok" data-t="Else ">Else</button>
+      <button class="m-tok" data-t="IfEnd">IfEnd</button>
+      <button class="m-tok" data-t="Lbl ">Lbl</button>
+      <button class="m-tok" data-t="Goto ">Goto</button>
+      <button class="m-tok" data-t="For ">For</button>
+      <button class="m-tok" data-t="To ">To</button>
+      <button class="m-tok" data-t="Step ">Step</button>
+      <button class="m-tok" data-t="Next">Next</button>
+      <button class="m-tok" data-t="While ">While</button>
+      <button class="m-tok" data-t="WhileEnd">WhileEnd</button>
+      <button class="m-tok" data-t="nPr">nPr</button>
+      <button class="m-tok" data-t="nCr">nCr</button>
+    </div>
+    <div class="m-acts">
+      <button class="m-act m-save" id="mSave">Save</button>
+      <button class="m-act m-run" id="mRun">Run</button>
+      <button class="m-act m-close" id="mClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Install as App Pill & Guide Modal -->
+<div class="install-pill hidden" id="installPill" role="region" aria-label="Install app">
+  <button class="install-btn" id="installBtn" type="button">📲 加至主畫面</button>
+  <button class="install-dismiss" id="installDismiss" type="button" aria-label="關閉">×</button>
+</div>
+
+<div class="modal-bg" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+  <div class="install-card">
+    <h3 id="installTitle">安裝 Casio fx-50FH II 到主畫面</h3>
+    <ol class="install-steps">
+      <li>按 Safari 底部／右上角 <strong>分享掣 ⎋</strong></li>
+      <li>向下拉揀 <strong>「加至主畫面」（Add to Home Screen）</strong></li>
+      <li>按右上角 <strong>「新增」</strong> 即變全螢幕真 App，支援離線使用</li>
+    </ol>
+    <p class="install-note">Android 用戶請以 Chrome 開啓，按選單（⋮）→「安裝應用程式」／「加至主畫面」。</p>
+    <button class="install-close" id="installClose" type="button">知道喇</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  function haptic() {
+    if (navigator.vibrate) {
+      try { navigator.vibrate(8); } catch (_) {}
+    }
+  }
+
+  function snapZero(x) {
+    if (!Number.isFinite(x)) return x;
+    if (Math.abs(x) < 1e-12) return 0;
+    const r = Math.round(x * 1e12) / 1e12;
+    if (Math.abs(x - r) < 1e-12) return r;
+    return x;
+  }
+
+  // =========================================================================
+  // AUTHENTIC TALL CASIO 7-SEGMENT SVG RENDERER (B/D & TRAILING 'i' FIXED)
+  // =========================================================================
+  const SEG_MAP = {
+    '0': [1,1,1,1,1,1,0], '1': [0,1,1,0,0,0,0], '2': [1,1,0,1,1,0,1],
+    '3': [1,1,1,1,0,0,1], '4': [0,1,1,0,0,1,1], '5': [1,0,1,1,0,1,1],
+    '6': [1,0,1,1,1,1,1], '7': [1,1,1,0,0,0,0], '8': [1,1,1,1,1,1,1],
+    '9': [1,1,1,1,0,1,1], '-': [0,0,0,0,0,0,1], '−': [0,0,0,0,0,0,1],
+    'E': [1,0,0,1,1,1,1], 'r': [0,0,0,0,1,0,1], 'i': [0,0,1,0,0,0,0],
+    'A': [1,1,1,0,1,1,1], 'B': [0,0,1,1,1,1,1], 'b': [0,0,1,1,1,1,1],
+    'C': [1,0,0,1,1,1,0], 'D': [0,1,1,1,1,0,1], 'd': [0,1,1,1,1,0,1],
+    'F': [1,0,0,0,1,1,1], 'h': [0,0,1,0,1,1,1], 'o': [0,0,1,1,1,0,1],
+    ' ': [0,0,0,0,0,0,0]
+  };
+
+  function drawSegChar(ch, x, y, w, h, ink) {
+    const s = SEG_MAP[ch];
+    if (!s) return '';
+    const t = Math.max(1.8, w * 0.17);
+    const m = y + h / 2;
+    let out = '';
+    if (s[0]) out += `<polygon fill="${ink}" points="${x+t*0.7},${y} ${x+w-t*0.7},${y} ${x+w-t*1.3},${y+t} ${x+t*1.3},${y+t}"/>`;
+    if (s[1]) out += `<polygon fill="${ink}" points="${x+w},${y+t*0.5} ${x+w},${m-t*0.3} ${x+w-t},${m-t*0.8} ${x+w-t},${y+t*1.2}"/>`;
+    if (s[2]) out += `<polygon fill="${ink}" points="${x+w},${m+t*0.3} ${x+w},${y+h-t*0.5} ${x+w-t},${y+h-t*1.2} ${x+w-t},${m+t*0.8}"/>`;
+    if (s[3]) out += `<polygon fill="${ink}" points="${x+t*0.7},${y+h} ${x+w-t*0.7},${y+h} ${x+w-t*1.3},${y+h-t} ${x+t*1.3},${y+h-t}"/>`;
+    if (s[4]) out += `<polygon fill="${ink}" points="${x},${m+t*0.3} ${x+t},${m+t*0.8} ${x+t},${y+h-t*1.2} ${x},${y+h-t*0.5}"/>`;
+    if (s[5]) out += `<polygon fill="${ink}" points="${x},${y+t*0.5} ${x+t},${y+t*1.2} ${x+t},${m-t*0.8} ${x},${m-t*0.3}"/>`;
+    if (s[6]) out += `<polygon fill="${ink}" points="${x+t*0.7},${m} ${x+t*1.4},${m-t*0.55} ${x+w-t*1.4},${m-t*0.55} ${x+w-t*0.7},${m} ${x+w-t*1.4},${m+t*0.55} ${x+t*1.4},${m+t*0.55}"/>`;
+    if (ch === 'i') out += `<rect x="${x+w-t}" y="${y+h*0.22}" width="${t}" height="${t}" fill="${ink}"/>`;
+    return out;
+  }
+
+  function render7Seg(str) {
+    if (!str || !/^[0-9A-Fbdho.\-−+┘°′″×^i ]+$/.test(str)) return null;
+    if (str.length > 24) return null;
+
+    let trailingI = false;
+    let body = str;
+    if (body.endsWith('i') && body.includes('×10^')) {
+      trailingI = true;
+      body = body.slice(0, -1);
+    }
+
+    let mainPart = body, expPart = null;
+    const sciIdx = body.indexOf('×10^');
+    if (sciIdx !== -1) {
+      mainPart = body.slice(0, sciIdx);
+      expPart = body.slice(sciIdx + 4);
+    }
+
+    const glyphs = [];
+    for (let i = 0; i < mainPart.length; i++) {
+      const ch = mainPart[i];
+      if (ch === '.' && glyphs.length && !glyphs[glyphs.length - 1].dot) {
+        glyphs[glyphs.length - 1].dot = true;
+      } else {
+        glyphs.push({ ch, dot: false });
+      }
+    }
+
+    const w = 15, h = 32, gap = 4.2, ink = '#141a14';
+    const mainW = Math.max(18, glyphs.length * (w + gap));
+    const expW = expPart !== null ? (19 + expPart.length * 11.5) : 0;
+    const iW = trailingI ? (w * 0.7 + 4) : 0;
+    const totalW = mainW + expW + iW + 2;
+
+    let svg = `<svg class="seg-svg" viewBox="0 0 ${totalW} ${h + 4}" preserveAspectRatio="xMaxYMid meet">`;
+
+    glyphs.forEach((g, idx) => {
+      const x = idx * (w + gap);
+      const ch = g.ch;
+      if (SEG_MAP[ch]) {
+        svg += drawSegChar(ch, x, 2, w, h, ink);
+      } else if (ch === '┘') {
+        svg += `<path d="M${x+2},29 H${x+12} V14" fill="none" stroke="${ink}" stroke-width="2.6"/>`;
+      } else if (ch === '°') {
+        svg += `<circle cx="${x+7.5}" cy="7.5" r="3" fill="none" stroke="${ink}" stroke-width="2.2"/>`;
+      } else if (ch === '′') {
+        svg += `<line x1="${x+8}" y1="4" x2="${x+6}" y2="11.5" stroke="${ink}" stroke-width="2.4"/>`;
+      } else if (ch === '″') {
+        svg += `<line x1="${x+5}" y1="4" x2="${x+3}" y2="11.5" stroke="${ink}" stroke-width="2.2"/>`;
+        svg += `<line x1="${x+10.5}" y1="4" x2="${x+8.5}" y2="11.5" stroke="${ink}" stroke-width="2.2"/>`;
+      } else if (ch === '+') {
+        svg += `<path d="M${x+3},18 H${x+12} M${x+7.5},13.5 V22.5" stroke="${ink}" stroke-width="2.4"/>`;
+      }
+      if (g.dot) svg += `<rect x="${x+w+0.9}" y="${h-1.2}" width="2.8" height="3" fill="${ink}"/>`;
+    });
+
+    if (expPart !== null) {
+      const sx = mainW + 1;
+      svg += `<text x="${sx}" y="31" font-family="sans-serif" font-size="9.5" font-weight="800" fill="${ink}">×10</text>`;
+      let ex = sx + 18.5;
+      for (let i = 0; i < expPart.length; i++) {
+        svg += drawSegChar(expPart[i], ex, 2, 9.2, 18.5, ink);
+        ex += 11.4;
+      }
+      if (trailingI) {
+        svg += drawSegChar('i', ex + 1, 2, w * 0.65, h, ink);
+      }
+    }
+
+    svg += '</svg>';
+    return svg;
+  }
+
+  // =========================================================================
+  // CONSTANTS, FORMULAS & BUILT-IN PROGRAMS
+  // =========================================================================
+  const CONSTANTS = [
+    { id: '01', sym: 'mp',  name: '01:mp',  val: 1.67262192e-27 },
+    { id: '02', sym: 'mn',  name: '02:mn',  val: 1.67492749e-27 },
+    { id: '03', sym: 'me',  name: '03:me',  val: 9.10938370e-31 },
+    { id: '04', sym: 'mμ',  name: '04:mμ',  val: 1.88353162e-28 },
+    { id: '05', sym: 'a0',  name: '05:a0',  val: 5.29177211e-11 },
+    { id: '06', sym: 'h',   name: '06:h',   val: 6.62607015e-34 },
+    { id: '07', sym: 'μN',  name: '07:μN',  val: 5.05078374e-27 },
+    { id: '08', sym: 'μB',  name: '08:μB',  val: 9.27401007e-24 },
+    { id: '09', sym: 'ħ',   name: '09:ħ',   val: 1.05457182e-34 },
+    { id: '10', sym: 'α',   name: '10:α',   val: 7.29735257e-3  },
+    { id: '23', sym: 'e0',  name: '23:e',   val: 1.60217663e-19 },
+    { id: '24', sym: 'NA',  name: '24:NA',  val: 6.02214076e23  },
+    { id: '25', sym: 'k',   name: '25:k',   val: 1.380649e-23   },
+    { id: '27', sym: 'R',   name: '27:R',   val: 8.31446262     },
+    { id: '28', sym: 'c0',  name: '28:c0',  val: 299792458      },
+    { id: '32', sym: 'ε0',  name: '32:ε0',  val: 8.85418782e-12 },
+    { id: '33', sym: 'μ0',  name: '33:μ0',  val: 1.25663706e-6  },
+    { id: '35', sym: 'g',   name: '35:g',   val: 9.80665        },
+    { id: '39', sym: 'G',   name: '39:G',   val: 6.67430e-11    },
+    { id: '40', sym: 'atm', name: '40:atm', val: 101325         }
+  ];
+
+  const FORMULAS = [
+    {
+      id: '01',
+      name: '01:Quad',
+      prompts: ['a', 'b', 'c'],
+      run: v => {
+        const d = v.b * v.b - 4 * v.a * v.c;
+        if (v.a === 0 || d < 0) throw new Error('Math ERROR');
+        return [
+          { lbl: 'x1=', val: (-v.b + Math.sqrt(d)) / (2 * v.a) },
+          { lbl: 'x2=', val: (-v.b - Math.sqrt(d)) / (2 * v.a) }
+        ];
+      }
+    },
+    {
+      id: '02',
+      name: '02:Heron',
+      prompts: ['a', 'b', 'c'],
+      run: v => {
+        const s = (v.a + v.b + v.c) / 2;
+        const t = s * (s - v.a) * (s - v.b) * (s - v.c);
+        if (t < 0) throw new Error('Math ERROR');
+        return [{ lbl: 'A=', val: Math.sqrt(t) }];
+      }
+    },
+    {
+      id: '03',
+      name: '03:Circle A',
+      prompts: ['r'],
+      run: v => [{ lbl: 'A=', val: Math.PI * v.r * v.r }]
+    },
+    {
+      id: '04',
+      name: '04:Sphere V',
+      prompts: ['r'],
+      run: v => [{ lbl: 'V=', val: (4 / 3) * Math.PI * v.r * v.r * v.r }]
+    },
+    {
+      id: '05',
+      name: '05:Cosine Law',
+      prompts: ['a', 'b', 'C'],
+      run: v => {
+        const c2 = v.a * v.a + v.b * v.b - 2 * v.a * v.b * trigCos(v.C);
+        if (c2 < 0) throw new Error('Math ERROR');
+        return [{ lbl: 'c=', val: Math.sqrt(c2) }];
+      }
+    },
+    {
+      id: '17',
+      name: '17:Doppler',
+      prompts: ['f0', 'v', 'vO', 'vS'],
+      run: v => {
+        if (v.v - v.vS === 0) throw new Error('Math ERROR');
+        return [{ lbl: 'f=', val: v.f0 * (v.v + v.vO) / (v.v - v.vS) }];
+      }
+    }
+  ];
+
+  const DEFAULT_PROGS = {
+    1: `?→A:?→B:?→C:B²-4AC→D:(-B+√D)÷(2A)◢(-B-√D)÷(2A)`,
+    2: `?→A:?→B:?→C:?→D:?→X:?→Y:AX-BD→M:(CX-BY)÷M◢(AY-CD)÷M`,
+    3: `?→A:?→B:?→C:(A+B+C)÷2→D:√(D(D-A)(D-B)(D-C))`,
+    4: ``
+  };
+
+  function loadProgs() {
+    try {
+      const r = localStorage.getItem('casio_fx50fh2_progs_v7');
+      if (r) return { ...DEFAULT_PROGS, ...JSON.parse(r) };
+    } catch (_) {}
+    return { ...DEFAULT_PROGS };
+  }
+  function saveProgs() {
+    try { localStorage.setItem('casio_fx50fh2_progs_v7', JSON.stringify(S.progs)); } catch (_) {}
+  }
+
+  function zeroCpx() { return { re: 0, im: 0 }; }
+
+  // =========================================================================
+  // STATE
+  // =========================================================================
+  const S = {
+    powerOn: true,
+    tokens: [],
+    cursor: 0,
+    insMode: false,
+    resText: '0',
+    resVarLbl: '',
+    resIsText: false,
+    ans: zeroCpx(),
+    lastNum: 0,
+    lastCpx: zeroCpx(),
+    cpxPolarOut: false,
+    cpxShowIm: false,
+    fracState: 0,
+    dmsState: false,
+    engActive: false,
+    engExp: 0,
+    shift: false,
+    alpha: false,
+    hyp: false,
+    sto: false,
+    rcl: false,
+    mode: 'COMP',
+    regType: 'Lin',
+    base: 10,
+    baseVal: 0,
+    angle: 'D',
+    dispFmt: 'NORM',
+    dispDigits: 2,
+    menu: null,
+    menuPage: 0,
+    menuBuf: '',
+    fmlaIdx: 0,
+    constIdx: 0,
+    fmlaRun: null,
+    progRun: null,
+    history: [],
+    histIdx: -1,
+    vars: {
+      A: zeroCpx(), B: zeroCpx(), C: zeroCpx(), D: zeroCpx(),
+      E: zeroCpx(), F: zeroCpx(), X: zeroCpx(), Y: zeroCpx(), M: zeroCpx()
+    },
+    sdData: [],
+    regData: [],
+    progs: loadProgs(),
+    hasResult: false
+  };
+
+  const T = {
+    char: c => ({ type: 'CHAR', display: c }),
+    exp: () => ({ type: 'EXP', display: '×10^' }),
+    const: (sym, val) => ({ type: 'CONST', display: sym, value: val }),
+    ran: () => ({ type: 'RAN', display: 'Ran#' }),
+    sym: s => ({ type: 'SYM', display: s }),
+    pre: s => ({ type: 'PRE', display: s }),
+    call: s => ({ type: 'CALL', display: s }),
+    op: s => ({ type: 'OP', display: s }),
+    post: s => ({ type: 'POST', display: s })
+  };
+
+  // =========================================================================
+  // TRIG & COMPLEX { re, im } MATH
+  // =========================================================================
+  function toRad(x, unit = S.angle) {
+    if (unit === 'D') return x * Math.PI / 180;
+    if (unit === 'G') return x * Math.PI / 200;
+    return x;
+  }
+  function fromRad(x, unit = S.angle) {
+    if (unit === 'D') return x * 180 / Math.PI;
+    if (unit === 'G') return x * 200 / Math.PI;
+    return x;
+  }
+
+  function trigSin(x, unit = S.angle) {
+    if (unit === 'D') {
+      const m = ((x % 360) + 360) % 360;
+      if (m === 0 || m === 180) return 0;
+      if (m === 30 || m === 150) return 0.5;
+      if (m === 90) return 1;
+      if (m === 210 || m === 330) return -0.5;
+      if (m === 270) return -1;
+    }
+    return snapZero(Math.sin(toRad(x, unit)));
+  }
+  function trigCos(x, unit = S.angle) {
+    if (unit === 'D') {
+      const m = ((x % 360) + 360) % 360;
+      if (m === 0) return 1;
+      if (m === 60 || m === 300) return 0.5;
+      if (m === 90 || m === 270) return 0;
+      if (m === 120 || m === 240) return -0.5;
+      if (m === 180) return -1;
+    }
+    return snapZero(Math.cos(toRad(x, unit)));
+  }
+  function trigTan(x, unit = S.angle) {
+    if (unit === 'D') {
+      const m = ((x % 180) + 180) % 180;
+      if (Math.abs(m - 90) < 1e-12) throw new Error('Math ERROR');
+      if (m === 0) return 0;
+      if (m === 45) return 1;
+      if (m === 135) return -1;
+    } else if (unit === 'G') {
+      const m = ((x % 200) + 200) % 200;
+      if (Math.abs(m - 100) < 1e-12) throw new Error('Math ERROR');
+    } else if (Math.abs(Math.cos(x)) < 1e-12) {
+      throw new Error('Math ERROR');
+    }
+    return snapZero(Math.tan(toRad(x, unit)));
+  }
+  function trigAsin(x) {
+    if (x < -1 - 1e-12 || x > 1 + 1e-12) throw new Error('Math ERROR');
+    return snapZero(fromRad(Math.asin(Math.max(-1, Math.min(1, x)))));
+  }
+  function trigAcos(x) {
+    if (x < -1 - 1e-12 || x > 1 + 1e-12) throw new Error('Math ERROR');
+    return snapZero(fromRad(Math.acos(Math.max(-1, Math.min(1, x)))));
+  }
+  function trigAtan(x) { return snapZero(fromRad(Math.atan(x))); }
+
+  function fact(n) {
+    if (n < 0 || !Number.isInteger(n) || n > 170) throw new Error('Math ERROR');
+    let r = 1;
+    for (let i = 2; i <= n; i++) r *= i;
+    return r;
+  }
+  function nPr(n, r) {
+    if (n < 0 || r < 0 || r > n || !Number.isInteger(n) || !Number.isInteger(r)) throw new Error('Math ERROR');
+    let res = 1;
+    for (let i = 0; i < r; i++) res *= (n - i);
+    return res;
+  }
+  function nCr(n, r) {
+    if (n < 0 || r < 0 || r > n || !Number.isInteger(n) || !Number.isInteger(r)) throw new Error('Math ERROR');
+    r = Math.min(r, n - r);
+    let res = 1;
+    for (let i = 1; i <= r; i++) res = res * (n - r + i) / i;
+    return Math.round(res);
+  }
+
+  const C = {
+    of: (re, im = 0) => ({ re: snapZero(re), im: snapZero(im) }),
+    isReal: z => Math.abs(z.im) < 1e-12,
+    real: z => {
+      if (Math.abs(z.im) >= 1e-12) throw new Error('Math ERROR');
+      return z.re;
+    },
+    add: (a, b) => C.of(a.re + b.re, a.im + b.im),
+    sub: (a, b) => C.of(a.re - b.re, a.im - b.im),
+    mul: (a, b) => C.of(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re),
+    div: (a, b) => {
+      const d = b.re * b.re + b.im * b.im;
+      if (d === 0) throw new Error('Math ERROR');
+      return C.of((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d);
+    },
+    abs: z => Math.hypot(z.re, z.im),
+    arg: z => fromRad(Math.atan2(z.im, z.re)),
+    conj: z => C.of(z.re, -z.im),
+    polar: (r, th) => C.of(r * trigCos(th), r * trigSin(th)),
+    sqrt: z => {
+      if (C.isReal(z)) {
+        if (z.re >= 0) return C.of(Math.sqrt(z.re), 0);
+        if (S.mode === 'CMPLX') return C.of(0, Math.sqrt(-z.re));
+        throw new Error('Math ERROR');
+      }
+      const r = Math.hypot(z.re, z.im);
+      const a = Math.atan2(z.im, z.re) / 2;
+      return C.of(Math.sqrt(r) * Math.cos(a), Math.sqrt(r) * Math.sin(a));
+    },
+    powInt: (z, n) => {
+      if (n === 0) {
+        if (z.re === 0 && z.im === 0) throw new Error('Math ERROR');
+        return C.of(1, 0);
+      }
+      let neg = n < 0, k = Math.abs(n), res = C.of(1, 0), base = z;
+      while (k > 0) {
+        if (k & 1) res = C.mul(res, base);
+        base = C.mul(base, base);
+        k >>= 1;
+      }
+      return neg ? C.div(C.of(1, 0), res) : res;
+    },
+    pow: (a, b) => {
+      if (C.isReal(b) && Number.isInteger(b.re) && Math.abs(b.re) <= 100) return C.powInt(a, b.re);
+      if (C.isReal(a) && C.isReal(b)) {
+        if (a.re === 0 && b.re <= 0) throw new Error('Math ERROR');
+        if (a.re < 0 && !Number.isInteger(b.re)) {
+          if (S.mode !== 'CMPLX') throw new Error('Math ERROR');
+        } else {
+          return C.of(Math.pow(a.re, b.re), 0);
+        }
+      }
+      const r = Math.hypot(a.re, a.im);
+      if (r === 0) throw new Error('Math ERROR');
+      const th = Math.atan2(a.im, a.re), lnr = Math.log(r);
+      const u = b.re * lnr - b.im * th, v = b.re * th + b.im * lnr, eu = Math.exp(u);
+      return C.of(eu * Math.cos(v), eu * Math.sin(v));
+    }
+  };
+
+  // =========================================================================
+  // S-V.P.A.M. LEXER & RECURSIVE-DESCENT PARSER
+  // =========================================================================
+  function lexTokens(rawTokens) {
+    const out = [];
+    let i = 0;
+    while (i < rawTokens.length) {
+      const t = rawTokens[i];
+      if (t.type === 'CHAR') {
+        let num = t.display;
+        while (i + 1 < rawTokens.length && rawTokens[i + 1].type === 'CHAR') {
+          num += rawTokens[++i].display;
+        }
+        if (i + 1 < rawTokens.length && rawTokens[i + 1].type === 'EXP') {
+          i++;
+          let expSign = '';
+          if (i + 1 < rawTokens.length && rawTokens[i + 1].type === 'OP' &&
+              (rawTokens[i + 1].display === '−' || rawTokens[i + 1].display === '-' || rawTokens[i + 1].display === '+')) {
+            expSign = rawTokens[++i].display === '+' ? '+' : '-';
+          }
+          let expDigits = '';
+          while (i + 1 < rawTokens.length && rawTokens[i + 1].type === 'CHAR' && /^[0-9]$/.test(rawTokens[i + 1].display)) {
+            expDigits += rawTokens[++i].display;
+          }
+          if (!expDigits) throw new Error('Syntax ERROR');
+          num = `${num}e${expSign}${expDigits}`;
+        }
+        const val = Number(num);
+        if (Number.isNaN(val)) throw new Error('Syntax ERROR');
+        out.push({ type: 'NUM', val });
+      } else if (t.type === 'EXP') {
+        let expSign = '';
+        if (i + 1 < rawTokens.length && rawTokens[i + 1].type === 'OP' &&
+            (rawTokens[i + 1].display === '−' || rawTokens[i + 1].display === '-' || rawTokens[i + 1].display === '+')) {
+          expSign = rawTokens[++i].display === '+' ? '+' : '-';
+        }
+        let expDigits = '';
+        while (i + 1 < rawTokens.length && rawTokens[i + 1].type === 'CHAR' && /^[0-9]$/.test(rawTokens[i + 1].display)) {
+          expDigits += rawTokens[++i].display;
+        }
+        if (!expDigits) throw new Error('Syntax ERROR');
+        out.push({ type: 'NUM', val: Number(`1e${expSign}${expDigits}`) });
+      } else if (t.type === 'CONST') {
+        out.push({ type: 'NUM', val: t.value, isConst: true });
+      } else if (t.type === 'RAN') {
+        out.push({ type: 'NUM', val: Math.random() });
+      } else {
+        out.push(t);
+      }
+      i++;
+    }
+    return out;
+  }
+
+  function evaluateTokens(rawTokens, allowComplex = (S.mode === 'CMPLX')) {
+    if (!rawTokens.length) return { val: S.ans, outFmt: null };
+
+    if (S.mode === 'BASE') {
+      const iv = evalBaseN(rawTokens);
+      return { val: C.of(iv, 0), outFmt: null, isBase: true };
+    }
+
+    let outFmt = null;
+    let slice = rawTokens;
+    const last = rawTokens[rawTokens.length - 1];
+    if (last && last.type === 'OP' && (last.display === '▶r∠θ' || last.display === '▶a+bi')) {
+      outFmt = last.display;
+      slice = rawTokens.slice(0, -1);
+    }
+
+    const toks = lexTokens(slice);
+    let pos = 0;
+    const peek = () => toks[pos];
+    const next = () => toks[pos++];
+
+    function parseAddSub() {
+      let left = parseMulDiv();
+      while (peek() && peek().type === 'OP' && (peek().display === '+' || peek().display === '−' || peek().display === '-')) {
+        const op = next().display;
+        const right = parseMulDiv();
+        left = op === '+' ? C.add(left, right) : C.sub(left, right);
+      }
+      return left;
+    }
+
+    function parseMulDiv() {
+      let left = parseImplicitMul();
+      while (peek() && peek().type === 'OP' && (peek().display === '×' || peek().display === '÷')) {
+        const op = next().display;
+        const right = parseImplicitMul();
+        left = op === '×' ? C.mul(left, right) : C.div(left, right);
+      }
+      return left;
+    }
+
+    function canStartImplicit(t) {
+      if (!t) return false;
+      return t.type === 'PRE' || t.type === 'SYM' || t.type === 'CALL' || t.type === 'NUM' ||
+             (t.type === 'OP' && t.display === '(');
+    }
+
+    function parseImplicitMul() {
+      let left = parsePrefix();
+      while (canStartImplicit(peek())) {
+        const right = parsePrefix();
+        left = C.mul(left, right);
+      }
+      return left;
+    }
+
+    function parsePrefix() {
+      const p = peek();
+      if (!p) throw new Error('Syntax ERROR');
+      if (p.type === 'OP' && (p.display === '−' || p.display === '-' || p.display === '+')) {
+        const op = next().display;
+        const v = parsePrefix();
+        return op === '+' ? v : C.of(-v.re, -v.im);
+      }
+      if (p.type === 'PRE') {
+        const fn = next().display;
+        const arg = parsePrefixArg();
+        return applyPrefix(fn, arg);
+      }
+      return parseNPR();
+    }
+
+    function parsePrefixArg() {
+      const p = peek();
+      if (!p) throw new Error('Syntax ERROR');
+      if (p.type === 'OP' && p.display === '(') {
+        return parsePower();
+      }
+      if (p.type === 'OP' && (p.display === '−' || p.display === '-' || p.display === '+')) {
+        const op = next().display;
+        const v = parsePrefixArg();
+        return op === '+' ? v : C.of(-v.re, -v.im);
+      }
+      if (p.type === 'PRE') {
+        const fn = next().display;
+        const v = parsePrefixArg();
+        return applyPrefix(fn, v);
+      }
+      let val = parseNPR();
+      while (peek() && (peek().type === 'SYM' || (peek().type === 'NUM' && peek().isConst))) {
+        val = C.mul(val, parseNPR());
+      }
+      return val;
+    }
+
+    function applyPrefix(fn, z) {
+      if (fn === 'Abs ') return C.of(C.abs(z), 0);
+      if (fn === 'arg ') return C.of(C.arg(z), 0);
+      if (fn === 'Conjg ') return C.conj(z);
+      if (fn === '√') return C.sqrt(z);
+      if (fn === 'Rnd ') {
+        const r = C.real(z);
+        if (S.dispFmt === 'FIX') return C.of(Number(r.toFixed(S.dispDigits)), 0);
+        if (S.dispFmt === 'SCI') {
+          const sig = S.dispDigits === 0 ? 9 : Math.max(0, S.dispDigits - 1);
+          return C.of(Number(r.toExponential(sig)), 0);
+        }
+        return C.of(Number(r.toPrecision(10)), 0);
+      }
+      const x = C.real(z);
+      switch (fn) {
+        case 'sin ': return C.of(trigSin(x));
+        case 'cos ': return C.of(trigCos(x));
+        case 'tan ': return C.of(trigTan(x));
+        case 'sin⁻¹ ': return C.of(trigAsin(x));
+        case 'cos⁻¹ ': return C.of(trigAcos(x));
+        case 'tan⁻¹ ': return C.of(trigAtan(x));
+        case 'sinh ': return C.of(Math.sinh(x));
+        case 'cosh ': return C.of(Math.cosh(x));
+        case 'tanh ': return C.of(Math.tanh(x));
+        case 'sinh⁻¹ ': return C.of(Math.asinh(x));
+        case 'cosh⁻¹ ':
+          if (x < 1) throw new Error('Math ERROR');
+          return C.of(Math.acosh(x));
+        case 'tanh⁻¹ ':
+          if (Math.abs(x) >= 1) throw new Error('Math ERROR');
+          return C.of(Math.atanh(x));
+        case 'log ':
+          if (x <= 0) throw new Error('Math ERROR');
+          return C.of(Math.log10(x));
+        case 'ln ':
+          if (x <= 0) throw new Error('Math ERROR');
+          return C.of(Math.log(x));
+        case '³√': return C.of(Math.cbrt(x));
+        case '10^': return C.of(Math.pow(10, x));
+        case 'e^': return C.of(Math.exp(x));
+        default: throw new Error('Syntax ERROR');
+      }
+    }
+
+    function parseNPR() {
+      let left = parsePolar();
+      while (peek() && peek().type === 'OP' && (peek().display === 'P' || peek().display === 'C')) {
+        const op = next().display;
+        const right = parsePolar();
+        const n = C.real(left), r = C.real(right);
+        left = C.of(op === 'P' ? nPr(n, r) : nCr(n, r));
+      }
+      return left;
+    }
+
+    function parsePolar() {
+      let left = parsePower();
+      if (peek() && peek().type === 'OP' && peek().display === '∠') {
+        next();
+        const th = parsePrefix();
+        return C.polar(C.real(left), C.real(th));
+      }
+      return left;
+    }
+
+    function parsePower() {
+      let base = parsePostfix();
+      while (peek() && peek().type === 'OP' && (peek().display === '^' || peek().display === 'ˣ√')) {
+        const op = next().display;
+        let sign = 1;
+        while (peek() && peek().type === 'OP' && (peek().display === '−' || peek().display === '-' || peek().display === '+')) {
+          if (next().display !== '+') sign = -sign;
+        }
+        let exp;
+        if (peek() && peek().type === 'PRE') {
+          const fn = next().display;
+          exp = applyPrefix(fn, parsePrefixArg());
+        } else {
+          exp = parsePostfix();
+        }
+        if (sign < 0) exp = C.of(-exp.re, -exp.im);
+
+        if (op === '^') {
+          base = C.pow(base, exp);
+        } else {
+          const n = C.real(base), x = C.real(exp);
+          if (n === 0) throw new Error('Math ERROR');
+          if (x < 0 && n % 2 === 0) throw new Error('Math ERROR');
+          base = C.of(x < 0 ? -Math.pow(-x, 1 / n) : Math.pow(x, 1 / n));
+        }
+      }
+      return base;
+    }
+
+    function parsePostfix() {
+      let val = parsePrimary();
+      while (peek() && peek().type === 'POST') {
+        const op = next().display;
+        if (op === '²') val = C.powInt(val, 2);
+        else if (op === '³') val = C.powInt(val, 3);
+        else if (op === '⁻¹') val = C.powInt(val, -1);
+        else if (op === '!') val = C.of(fact(C.real(val)));
+        else if (op === '%') val = C.of(C.real(val) / 100);
+        else if (op === '°') {
+          const d = C.real(val);
+          if (peek() && peek().type === 'NUM') {
+            const m = next().val;
+            let s = 0;
+            if (peek() && peek().type === 'POST' && peek().display === '°') {
+              next();
+              if (peek() && peek().type === 'NUM') {
+                s = next().val;
+                if (peek() && peek().type === 'POST' && peek().display === '°') next();
+              }
+            }
+            const deg = (d < 0 ? -1 : 1) * (Math.abs(d) + m / 60 + s / 3600);
+            val = C.of(S.angle === 'D' ? deg : (S.angle === 'R' ? deg * Math.PI / 180 : deg * 10 / 9));
+          } else {
+            val = C.of(S.angle === 'D' ? d : (S.angle === 'R' ? d * Math.PI / 180 : d * 10 / 9));
+          }
+        } else if (op === 'ʳ') {
+          const r = C.real(val);
+          val = C.of(S.angle === 'R' ? r : (S.angle === 'D' ? r * 180 / Math.PI : r * 200 / Math.PI));
+        } else if (op === 'ᵍ') {
+          const g = C.real(val);
+          val = C.of(S.angle === 'G' ? g : (S.angle === 'D' ? g * 0.9 : g * Math.PI / 200));
+        }
+      }
+      return val;
+    }
+
+    function readSignedFracNum() {
+      let sgn = 1;
+      if (peek() && peek().type === 'OP' && (peek().display === '−' || peek().display === '-' || peek().display === '+')) {
+        if (next().display !== '+') sgn = -1;
+      }
+      if (!peek() || peek().type !== 'NUM') throw new Error('Syntax ERROR');
+      return sgn * next().val;
+    }
+
+    function parsePrimary() {
+      const p = peek();
+      if (!p) throw new Error('Syntax ERROR');
+
+      if (p.type === 'NUM') {
+        next();
+        let n = p.val;
+        if (peek() && peek().type === 'OP' && peek().display === '┘') {
+          next();
+          const b = readSignedFracNum();
+          if (peek() && peek().type === 'OP' && peek().display === '┘') {
+            next();
+            const c = readSignedFracNum();
+            if (c === 0) throw new Error('Math ERROR');
+            return C.of(n + b / c);
+          }
+          if (b === 0) throw new Error('Math ERROR');
+          return C.of(n / b);
+        }
+        return C.of(n);
+      }
+
+      if (p.type === 'SYM') {
+        next();
+        if (p.display === 'π') return C.of(Math.PI);
+        if (p.display === 'e') return C.of(Math.E);
+        if (p.display === 'i') {
+          if (!allowComplex) throw new Error('Syntax ERROR');
+          return C.of(0, 1);
+        }
+        if (p.display === 'Ans') return S.ans;
+        const v = S.vars[p.display];
+        if (!v) return C.of(0);
+        return allowComplex ? C.of(v.re, v.im) : C.of(v.re, 0);
+      }
+
+      if (p.type === 'CALL') {
+        const fn = next().display;
+        const a = C.real(parseAddSub());
+        let b = 0;
+        if (peek() && peek().type === 'OP' && peek().display === ',') {
+          next();
+          b = C.real(parseAddSub());
+        }
+        if (peek() && peek().type === 'OP' && peek().display === ')') next();
+        if (fn === 'Pol(') {
+          S.vars.X = C.of(Math.hypot(a, b));
+          S.vars.Y = C.of(fromRad(Math.atan2(b, a)));
+          return S.vars.X;
+        }
+        if (fn === 'Rec(') {
+          S.vars.X = C.of(a * trigCos(b));
+          S.vars.Y = C.of(a * trigSin(b));
+          return S.vars.X;
+        }
+        return C.of(a);
+      }
+
+      if (p.type === 'OP' && p.display === '(') {
+        next();
+        const v = parseAddSub();
+        if (peek() && peek().type === 'OP' && peek().display === ')') next();
+        return v;
+      }
+
+      throw new Error('Syntax ERROR');
+    }
+
+    const res = parseAddSub();
+    if (pos < toks.length) throw new Error('Syntax ERROR');
+    if (!Number.isFinite(res.re) || !Number.isFinite(res.im)) throw new Error('Math ERROR');
+    if (!allowComplex && Math.abs(res.im) >= 1e-12) throw new Error('Math ERROR');
+    return { val: res, outFmt };
+  }
+
+  function evaluateInteractive(rawTokens) {
+    if (S.mode === 'BASE') return evaluateTokens(rawTokens, false);
+    const hasSep = rawTokens.some(t => t.type === 'OP' && (t.display === ':' || t.display === '→'));
+    if (!hasSep) return evaluateTokens(rawTokens, S.mode === 'CMPLX');
+
+    const segs = [];
+    let cur = [];
+    for (const t of rawTokens) {
+      if (t.type === 'OP' && t.display === ':') {
+        if (cur.length) segs.push(cur);
+        cur = [];
+      } else cur.push(t);
+    }
+    if (cur.length) segs.push(cur);
+    if (!segs.length) throw new Error('Syntax ERROR');
+
+    let lastRes = { val: S.ans, outFmt: null, varLbl: '' };
+    for (const seg of segs) {
+      const arrowIdx = seg.findIndex(t => t.type === 'OP' && t.display === '→');
+      if (arrowIdx !== -1) {
+        const lhs = seg.slice(0, arrowIdx);
+        const rhs = seg.slice(arrowIdx + 1);
+        if (!lhs.length || rhs.length !== 1 || rhs[0].type !== 'SYM' || !S.vars[rhs[0].display]) {
+          throw new Error('Syntax ERROR');
+        }
+        const r = evaluateTokens(lhs, S.mode === 'CMPLX');
+        const vName = rhs[0].display;
+        S.vars[vName] = r.val;
+        S.ans = r.val;
+        lastRes = { val: r.val, outFmt: r.outFmt, varLbl: `${vName}=` };
+      } else {
+        const r = evaluateTokens(seg, S.mode === 'CMPLX');
+        S.ans = r.val;
+        lastRes = { val: r.val, outFmt: r.outFmt, varLbl: '' };
+      }
+    }
+    return lastRes;
+  }
+
+  // =========================================================================
+  // BASE-N EVALUATOR
+  // =========================================================================
+  function evalBaseN(rawTokens) {
+    const toks = [];
+    let i = 0;
+    while (i < rawTokens.length) {
+      const t = rawTokens[i];
+      if (t.type === 'CHAR' || (S.base === 16 && t.type === 'SYM' && /^[A-F]$/.test(t.display))) {
+        let s = t.display;
+        while (i + 1 < rawTokens.length &&
+               (rawTokens[i + 1].type === 'CHAR' ||
+                (S.base === 16 && rawTokens[i + 1].type === 'SYM' && /^[A-F]$/.test(rawTokens[i + 1].display)))) {
+          s += rawTokens[++i].display;
+        }
+        const re = S.base === 2 ? /^[01]+$/ : S.base === 8 ? /^[0-7]+$/ : S.base === 10 ? /^[0-9]+$/ : /^[0-9A-F]+$/;
+        if (!re.test(s)) throw new Error('Syntax ERROR');
+        toks.push({ type: 'INT', val: (parseInt(s, S.base) | 0) });
+      } else if (t.type === 'SYM' && t.display === 'Ans') {
+        toks.push({ type: 'INT', val: (S.baseVal | 0) });
+      } else {
+        toks.push(t);
+      }
+      i++;
+    }
+    let pos = 0;
+    const peek = () => toks[pos];
+    const next = () => toks[pos++];
+
+    function pOr() {
+      let l = pXor();
+      while (peek() && peek().display === 'or') { next(); l = (l | pXor()) | 0; }
+      return l;
+    }
+    function pXor() {
+      let l = pAnd();
+      while (peek() && (peek().display === 'xor' || peek().display === 'xnor')) {
+        const op = next().display;
+        const r = pAnd();
+        l = op === 'xor' ? ((l ^ r) | 0) : (~(l ^ r) | 0);
+      }
+      return l;
+    }
+    function pAnd() {
+      let l = pAdd();
+      while (peek() && peek().display === 'and') { next(); l = (l & pAdd()) | 0; }
+      return l;
+    }
+    function pAdd() {
+      let l = pMul();
+      while (peek() && (peek().display === '+' || peek().display === '−' || peek().display === '-')) {
+        const op = next().display;
+        const r = pMul();
+        l = op === '+' ? ((l + r) | 0) : ((l - r) | 0);
+      }
+      return l;
+    }
+    function pMul() {
+      let l = pUnary();
+      while (peek() && (peek().display === '×' || peek().display === '÷')) {
+        const op = next().display;
+        const r = pUnary();
+        if (op === '÷') {
+          if (r === 0) throw new Error('Math ERROR');
+          l = Math.trunc(l / r) | 0;
+        } else {
+          l = Math.imul(l, r);
+        }
+      }
+      return l;
+    }
+    function pUnary() {
+      const p = peek();
+      if (!p) throw new Error('Syntax ERROR');
+      if (p.display === 'Not ') { next(); return (~pUnary()) | 0; }
+      if (p.display === 'Neg ' || p.display === '−' || p.display === '-') { next(); return (-pUnary()) | 0; }
+      if (p.display === '+') { next(); return pUnary() | 0; }
+      if (p.display === '(') {
+        next();
+        const v = pOr();
+        if (peek() && peek().display === ')') next();
+        return v;
+      }
+      if (p.type === 'INT') { next(); return p.val | 0; }
+      throw new Error('Syntax ERROR');
+    }
+    const res = pOr();
+    if (pos < toks.length) throw new Error('Syntax ERROR');
+    return res | 0;
+  }
+
+  function fmtBaseN(val) {
+    const u = val >>> 0;
+    if (S.base === 10) return String(val | 0);
+    if (S.base === 16) return u.toString(16).toUpperCase();
+    if (S.base === 2) return u.toString(2).slice(-16);
+    if (S.base === 8) return u.toString(8);
+    return String(val | 0);
+  }
+  function baseLbl() {
+    return S.base === 10 ? 'd' : S.base === 16 ? 'h' : S.base === 2 ? 'b' : 'o';
+  }
+
+  // =========================================================================
+  // STATISTICS (SD & REG WITH QUADRATIC + NON-LINEAR x̂)
+  // =========================================================================
+  function calcSDStats() {
+    let n = 0, sx = 0, sx2 = 0;
+    for (const d of S.sdData) {
+      n += d.f; sx += d.x * d.f; sx2 += d.x * d.x * d.f;
+    }
+    if (n === 0) return { n: 0, sx: 0, sx2: 0, mean: NaN, sPop: NaN, sSam: NaN };
+    const mean = sx / n;
+    const varPop = Math.max(0, sx2 / n - mean * mean);
+    const varSam = n > 1 ? Math.max(0, (sx2 - n * mean * mean) / (n - 1)) : NaN;
+    return { n, sx, sx2, mean, sPop: Math.sqrt(varPop), sSam: Math.sqrt(varSam) };
+  }
+
+  function solve3x3(M, b) {
+    const A = M.map((row, i) => [...row, b[i]]);
+    for (let col = 0; col < 3; col++) {
+      let piv = col;
+      for (let r = col + 1; r < 3; r++) {
+        if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
+      }
+      if (Math.abs(A[piv][col]) < 1e-14) return [NaN, NaN, NaN];
+      [A[col], A[piv]] = [A[piv], A[col]];
+      const div = A[col][col];
+      for (let c = col; c < 4; c++) A[col][c] /= div;
+      for (let r = 0; r < 3; r++) {
+        if (r === col) continue;
+        const f = A[r][col];
+        for (let c = col; c < 4; c++) A[r][c] -= f * A[col][c];
+      }
+    }
+    return [A[0][3], A[1][3], A[2][3]];
+  }
+
+  function calcREGStats() {
+    let n = 0, sx = 0, sx2 = 0, sx3 = 0, sx4 = 0, sy = 0, sy2 = 0, sxy = 0, sx2y = 0;
+    for (const d of S.regData) {
+      let x = d.x, y = d.y;
+      if (S.regType === 'Log' || S.regType === 'Pwr') { if (x <= 0) throw new Error('Math ERROR'); x = Math.log(x); }
+      if (S.regType === 'Exp' || S.regType === 'Pwr') { if (y <= 0) throw new Error('Math ERROR'); y = Math.log(y); }
+      if (S.regType === 'Inv') { if (x === 0) throw new Error('Math ERROR'); x = 1 / x; }
+      const x2 = x * x;
+      n += d.f;
+      sx += x * d.f;
+      sx2 += x2 * d.f;
+      sx3 += x2 * x * d.f;
+      sx4 += x2 * x2 * d.f;
+      sy += y * d.f;
+      sy2 += y * y * d.f;
+      sxy += x * y * d.f;
+      sx2y += x2 * y * d.f;
+    }
+    if (n === 0) {
+      return {
+        n: 0, sx: 0, sx2: 0, sy: 0, sy2: 0, sxy: 0,
+        xbar: NaN, ybar: NaN, xsPop: NaN, xsSam: NaN, ysPop: NaN, ysSam: NaN,
+        A: NaN, B: NaN, C: NaN, r: NaN, rawA: NaN
+      };
+    }
+    const xbar = sx / n, ybar = sy / n;
+    const sxx = sx2 - n * xbar * xbar, syy = sy2 - n * ybar * ybar, sxyc = sxy - n * xbar * ybar;
+
+    let A = NaN, B = NaN, Ccoef = NaN, r = NaN, rawA = NaN;
+    if (S.regType === 'Quad') {
+      [A, B, Ccoef] = solve3x3(
+        [[n, sx, sx2], [sx, sx2, sx3], [sx2, sx3, sx4]],
+        [sy, sxy, sx2y]
+      );
+      rawA = A;
+    } else {
+      B = sxx !== 0 ? sxyc / sxx : NaN;
+      rawA = ybar - B * xbar;
+      A = (S.regType === 'Exp' || S.regType === 'Pwr') ? Math.exp(rawA) : rawA;
+      r = (sxx > 0 && syy > 0) ? sxyc / Math.sqrt(sxx * syy) : NaN;
+    }
+
+    return {
+      n, sx, sx2, sy, sy2, sxy, xbar, ybar,
+      xsPop: Math.sqrt(Math.max(0, sxx / n)),
+      xsSam: n > 1 ? Math.sqrt(Math.max(0, sxx / (n - 1))) : NaN,
+      ysPop: Math.sqrt(Math.max(0, syy / n)),
+      ysSam: n > 1 ? Math.sqrt(Math.max(0, syy / (n - 1))) : NaN,
+      A, B, C: Ccoef, r, rawA
+    };
+  }
+
+  // =========================================================================
+  // FORMATTING
+  // =========================================================================
+  function fmtNum(n) {
+    if (typeof n !== 'number' || Number.isNaN(n) || !Number.isFinite(n)) return 'Math ERROR';
+    n = snapZero(n);
+    if (S.dispFmt === 'FIX') return n.toFixed(S.dispDigits);
+    if (S.dispFmt === 'SCI') {
+      const sig = S.dispDigits === 0 ? 9 : Math.max(0, S.dispDigits - 1);
+      return n.toExponential(sig).replace('e+', '×10^').replace('e', '×10^');
+    }
+    if (n === 0) return '0';
+    if (Math.abs(n) >= 1e10 || (Math.abs(n) > 0 && Math.abs(n) < 1e-9)) {
+      return n.toExponential(7).replace(/\.?0+e/, 'e').replace('e+', '×10^').replace('e', '×10^');
+    }
+    return String(Number(n.toPrecision(10)));
+  }
+
+  function fmtFixedNoExp(val, dec = 8) {
+    const s = val.toFixed(dec);
+    return s.replace(/\.?0+$/, '') || '0';
+  }
+
+  function toFraction(x, maxD = 10000) {
+    if (!Number.isFinite(x)) return null;
+    const sgn = x < 0 ? -1 : 1;
+    x = Math.abs(x);
+    let h1 = 1, h2 = 0, k1 = 0, k2 = 1, b = x;
+    do {
+      const a = Math.floor(b);
+      let t = h1; h1 = a * h1 + h2; h2 = t;
+      t = k1; k1 = a * k1 + k2; k2 = t;
+      if (Math.abs(b - a) < 1e-12) break;
+      b = 1 / (b - a);
+    } while (Math.abs(x - h1 / k1) > x * 1e-9 && k1 <= maxD);
+    if (k1 > maxD || k1 === 1) return null;
+    return { num: sgn * h1, den: k1 };
+  }
+
+  function fmtDMS(deg) {
+    const sgn = deg < 0 ? '−' : '';
+    const totalCs = Math.round(Math.abs(deg) * 360000);
+    const d = Math.floor(totalCs / 360000);
+    const rem = totalCs % 360000;
+    const m = Math.floor(rem / 6000);
+    const s = Number(((rem % 6000) / 100).toFixed(2));
+    return `${sgn}${d}°${m}′${s}″`;
+  }
+
+  // =========================================================================
+  // PRGM ENGINE
+  // =========================================================================
+  const PROG_PRE_LEX = [
+    ['sinh⁻¹', 'sinh⁻¹ '], ['cosh⁻¹', 'cosh⁻¹ '], ['tanh⁻¹', 'tanh⁻¹ '],
+    ['sin⁻¹', 'sin⁻¹ '], ['cos⁻¹', 'cos⁻¹ '], ['tan⁻¹', 'tan⁻¹ '],
+    ['sinh', 'sinh '], ['cosh', 'cosh '], ['tanh', 'tanh '],
+    ['sin', 'sin '], ['cos', 'cos '], ['tan', 'tan '],
+    ['log', 'log '], ['ln', 'ln '], ['Abs', 'Abs '], ['arg', 'arg '],
+    ['Conjg', 'Conjg '], ['Rnd', 'Rnd '], ['³√', '³√'], ['√', '√'],
+    ['10^', '10^'], ['e^', 'e^']
+  ];
+
+  function stringToTokens(str) {
+    const out = [];
+    let i = 0;
+    while (i < str.length) {
+      const ch = str[i];
+      if (ch === ' ' || ch === '\t') { i++; continue; }
+      let matched = false;
+      for (const [src, norm] of PROG_PRE_LEX) {
+        if (str.startsWith(src, i)) { out.push(T.pre(norm)); i += src.length; matched = true; break; }
+      }
+      if (matched) continue;
+      if (str.startsWith('Pol(', i)) { out.push(T.call('Pol(')); i += 4; continue; }
+      if (str.startsWith('Rec(', i)) { out.push(T.call('Rec(')); i += 4; continue; }
+      if (str.startsWith('Ran#', i)) { out.push(T.ran()); i += 4; continue; }
+      if (str.startsWith('Ans', i))  { out.push(T.sym('Ans')); i += 3; continue; }
+      if (str.startsWith('nPr', i))  { out.push(T.op('P')); i += 3; continue; }
+      if (str.startsWith('nCr', i))  { out.push(T.op('C')); i += 3; continue; }
+      if (str.startsWith('×10^', i)) { out.push(T.exp()); i += 4; continue; }
+      if (str.startsWith('⁻¹', i))   { out.push(T.post('⁻¹')); i += 2; continue; }
+      if (str.startsWith('ˣ√', i))   { out.push(T.op('ˣ√')); i += 2; continue; }
+      if (ch === 'P') { out.push(T.op('P')); i++; continue; }
+      if (ch === 'C') {
+        const prev = out[out.length - 1];
+        const prevIsVal = prev && (prev.type === 'CHAR' || prev.type === 'POST' || (prev.type === 'OP' && prev.display === ')'));
+        const nextCh = str[i + 1] || '';
+        const nextIsVal = /^[0-9(\-−]$/.test(nextCh);
+        if (prevIsVal && nextIsVal) { out.push(T.op('C')); i++; continue; }
+      }
+      if (/^[0-9.]$/.test(ch)) { out.push(T.char(ch)); i++; continue; }
+      if (/^[ABCDEFXYMπei]$/.test(ch)) { out.push(T.sym(ch)); i++; continue; }
+      if ('²³!%°ʳᵍ'.includes(ch)) { out.push(T.post(ch)); i++; continue; }
+      if (ch === '-') { out.push(T.op('−')); i++; continue; }
+      if (ch === '*') { out.push(T.op('×')); i++; continue; }
+      if (ch === '/') { out.push(T.op('÷')); i++; continue; }
+      out.push(T.op(ch));
+      i++;
+    }
+    return out;
+  }
+
+  function splitProgStmts(code) {
+    const norm = code.replace(/->/g, '→').replace(/=>/g, '⇒').replace(/!=/g, '≠').replace(/>=/g, '≥').replace(/<=/g, '≤');
+    const raw = [];
+    let buf = '';
+    for (let i = 0; i < norm.length; i++) {
+      const ch = norm[i];
+      if (ch === ':' || ch === '\n') {
+        if (buf.trim()) raw.push({ text: buf.trim(), disp: false });
+        buf = '';
+      } else if (ch === '◢') {
+        if (buf.trim()) raw.push({ text: buf.trim(), disp: true });
+        buf = '';
+      } else buf += ch;
+    }
+    if (buf.trim()) raw.push({ text: buf.trim(), disp: false });
+
+    const out = [];
+    for (const st of raw) {
+      const t = st.text;
+      const mIfThen = t.match(/^If\s+(.+?)\s+Then\s+(.+)$/i);
+      if (mIfThen) { out.push({ text: `If ${mIfThen[1]}`, disp: false }, { text: 'Then', disp: false }, { text: mIfThen[2], disp: st.disp }); continue; }
+      const mThen = t.match(/^Then\s+(.+)$/i);
+      if (mThen) { out.push({ text: 'Then', disp: false }, { text: mThen[1], disp: st.disp }); continue; }
+      const mElse = t.match(/^Else\s+(.+)$/i);
+      if (mElse) { out.push({ text: 'Else', disp: false }, { text: mElse[1], disp: st.disp }); continue; }
+      out.push(st);
+    }
+    return out;
+  }
+
+  function evalCond(str) {
+    const allowCpx = S.mode === 'CMPLX';
+    for (const op of ['≠', '≥', '≤', '=', '>', '<']) {
+      if (str.includes(op)) {
+        const idx = str.indexOf(op);
+        const l = str.slice(0, idx), r = str.slice(idx + op.length);
+        const a = evaluateTokens(stringToTokens(l), allowCpx).val;
+        const b = evaluateTokens(stringToTokens(r), allowCpx).val;
+        if (op === '=') return Math.abs(a.re - b.re) < 1e-11 && Math.abs(a.im - b.im) < 1e-11;
+        if (op === '≠') return Math.abs(a.re - b.re) >= 1e-11 || Math.abs(a.im - b.im) >= 1e-11;
+        const ar = C.real(a), br = C.real(b);
+        if (op === '>') return ar > br;
+        if (op === '<') return ar < br;
+        if (op === '≥') return ar >= br;
+        if (op === '≤') return ar <= br;
+      }
+    }
+    const v = evaluateTokens(stringToTokens(str), allowCpx).val;
+    return Math.abs(v.re) >= 1e-12 || Math.abs(v.im) >= 1e-12;
+  }
+
+  function startProg(slot) {
+    const stmts = splitProgStmts(S.progs[slot] || '');
+    if (!stmts.length) { S.menu = null; S.resText = 'No Program'; S.resVarLbl = ''; S.resIsText = true; render(); return; }
+    S.menu = null;
+    S.progRun = { slot, stmts, ip: 0, awaitingInput: false, inputVar: '', awaitingDisp: false, labels: {}, forStack: [], whileStack: [] };
+    stmts.forEach((st, i) => { const m = st.text.match(/^Lbl\s+([A-Z0-9])$/i); if (m) S.progRun.labels[m[1].toUpperCase()] = i; });
+    S.tokens = []; S.cursor = 0; S.resVarLbl = '';
+    stepProg();
+  }
+
+  function stepProg() {
+    const pr = S.progRun;
+    if (!pr) return;
+    const allowCpx = S.mode === 'CMPLX';
+    try {
+      let guard = 0;
+      const MAX_STEPS = 10000;
+      while (pr.ip < pr.stmts.length) {
+        if (++guard > MAX_STEPS) throw new Error('Time ERROR');
+        const st = pr.stmts[pr.ip];
+        let t = st.text.trim();
+
+        let skipStmt = false;
+        while (t.includes('⇒')) {
+          const idx = t.indexOf('⇒');
+          const cond = t.slice(0, idx);
+          const body = t.slice(idx + 1).trim();
+          if (evalCond(cond)) {
+            t = body;
+          } else {
+            pr.ip++;
+            skipStmt = true;
+            break;
+          }
+        }
+        if (skipStmt || !t) continue;
+
+        const mIn = t.match(/^\?→([ABCDEFXYM])$/);
+        if (mIn) {
+          pr.awaitingInput = true; pr.inputVar = mIn[1];
+          S.tokens = []; S.cursor = 0; S.resVarLbl = ''; S.resText = `${pr.inputVar}?`; S.resIsText = true;
+          render(); return;
+        }
+        if (/^Lbl\s+/i.test(t)) { pr.ip++; continue; }
+
+        const mGoto = t.match(/^Goto\s+([A-Z0-9])$/i);
+        if (mGoto) {
+          const l = mGoto[1].toUpperCase();
+          if (pr.labels[l] === undefined) throw new Error('Go ERROR');
+          pr.ip = pr.labels[l]; continue;
+        }
+
+        const mFor = t.match(/^For\s+(.+)→([ABCDEFXYM])\s+To\s+(.+?)(?:\s+Step\s+(.+))?$/i);
+        if (mFor) {
+          const init = C.real(evaluateTokens(stringToTokens(mFor[1]), allowCpx).val);
+          const vName = mFor[2];
+          const end = C.real(evaluateTokens(stringToTokens(mFor[3]), allowCpx).val);
+          const step = mFor[4] ? C.real(evaluateTokens(stringToTokens(mFor[4]), allowCpx).val) : 1;
+          S.vars[vName] = C.of(init, 0);
+          const shouldSkip = (step >= 0 && init > end + 1e-11) || (step < 0 && init < end - 1e-11);
+          if (shouldSkip) {
+            let d = 0; pr.ip++;
+            while (pr.ip < pr.stmts.length) {
+              const c = pr.stmts[pr.ip].text.trim();
+              if (/^For\s+/i.test(c)) d++;
+              else if (/^Next$/i.test(c)) { if (d === 0) { pr.ip++; break; } d--; }
+              pr.ip++;
+            }
+          } else {
+            pr.forStack.push({ vName, end, step, startIp: pr.ip + 1 });
+            pr.ip++;
+          }
+          continue;
+        }
+        if (/^Next$/i.test(t)) {
+          const top = pr.forStack[pr.forStack.length - 1];
+          if (!top) throw new Error('Syntax ERROR');
+          const nextVal = S.vars[top.vName].re + top.step;
+          S.vars[top.vName] = C.of(nextVal, 0);
+          const cont = top.step >= 0 ? nextVal <= top.end + 1e-11 : nextVal >= top.end - 1e-11;
+          if (cont) pr.ip = top.startIp; else { pr.forStack.pop(); pr.ip++; }
+          continue;
+        }
+
+        const mWhile = t.match(/^While\s+(.+)$/i);
+        if (mWhile) {
+          if (evalCond(mWhile[1])) { pr.whileStack.push(pr.ip); pr.ip++; }
+          else {
+            let d = 0; pr.ip++;
+            while (pr.ip < pr.stmts.length) {
+              const c = pr.stmts[pr.ip].text.trim();
+              if (/^While\s+/i.test(c)) d++;
+              else if (/^WhileEnd$/i.test(c)) { if (d === 0) { pr.ip++; break; } d--; }
+              pr.ip++;
+            }
+          }
+          continue;
+        }
+        if (/^WhileEnd$/i.test(t)) {
+          const wIp = pr.whileStack.pop();
+          if (wIp === undefined) throw new Error('Syntax ERROR');
+          pr.ip = wIp; continue;
+        }
+
+        if (/^If\s+/i.test(t)) {
+          const ok = evalCond(t.replace(/^If\s+/i, ''));
+          pr.ip++;
+          if (!ok) {
+            let d = 0;
+            while (pr.ip < pr.stmts.length) {
+              const c = pr.stmts[pr.ip].text.trim();
+              if (/^If\s+/i.test(c)) d++;
+              else if (/^IfEnd$/i.test(c)) { if (d === 0) { pr.ip++; break; } d--; }
+              else if (/^Else$/i.test(c) && d === 0) { pr.ip++; break; }
+              pr.ip++;
+            }
+          }
+          continue;
+        }
+        if (/^Then$/i.test(t) || /^IfEnd$/i.test(t)) { pr.ip++; continue; }
+        if (/^Else$/i.test(t)) {
+          let d = 0; pr.ip++;
+          while (pr.ip < pr.stmts.length) {
+            const c = pr.stmts[pr.ip].text.trim();
+            if (/^If\s+/i.test(c)) d++;
+            else if (/^IfEnd$/i.test(c)) { if (d === 0) { pr.ip++; break; } d--; }
+            pr.ip++;
+          }
+          continue;
+        }
+
+        let resObj;
+        const mAsg = t.match(/^(.+)→([ABCDEFXYM])$/);
+        if (mAsg) {
+          resObj = evaluateTokens(stringToTokens(mAsg[1]), allowCpx);
+          S.vars[mAsg[2]] = resObj.val;
+        } else {
+          resObj = evaluateTokens(stringToTokens(t), allowCpx);
+        }
+        S.ans = resObj.val;
+        S.lastNum = resObj.val.re;
+        S.lastCpx = resObj.val;
+        S.cpxShowIm = false;
+        S.cpxPolarOut = (resObj.outFmt === '▶r∠θ');
+        S.resVarLbl = '';
+        S.resText = S.cpxPolarOut ? fmtNum(C.abs(resObj.val)) : fmtNum(resObj.val.re);
+        S.resIsText = false;
+        pr.ip++;
+        if (st.disp) { pr.awaitingDisp = true; render(); return; }
+      }
+      S.progRun = null; render();
+    } catch (err) {
+      S.progRun = null; S.resVarLbl = ''; S.resText = err.message || 'Math ERROR'; S.resIsText = true; render();
+    }
+  }
+
+  // =========================================================================
+  // LCD RENDERER
+  // =========================================================================
+  const lcdRoot = document.getElementById('lcdRoot');
+  const lcdL1 = document.getElementById('lcdL1');
+  const lcdL2 = document.getElementById('lcdL2');
+  const lcdVarLbl = document.getElementById('lcdVarLbl');
+  const scL = document.getElementById('scL');
+  const scR = document.getElementById('scR');
+
+  const slots = {
+    SA: document.getElementById('slot-SA'),
+    M: document.getElementById('slot-M'),
+    SR: document.getElementById('slot-SR'),
+    MODE: document.getElementById('slot-MODE'),
+    ANG: document.getElementById('slot-ANG'),
+    FMT: document.getElementById('slot-FMT'),
+    DISP: document.getElementById('slot-DISP')
+  };
+
+  function setLine2(txt, varLbl = '', forceText = false) {
+    lcdVarLbl.textContent = varLbl || '';
+    if (!forceText) {
+      const svg = render7Seg(txt);
+      if (svg) { lcdL2.classList.remove('text-mode'); lcdL2.innerHTML = svg; return; }
+    }
+    lcdL2.classList.add('text-mode');
+    lcdL2.textContent = txt;
+  }
+
+  function render() {
+    lcdRoot.classList.toggle('power-off', !S.powerOn);
+    if (!S.powerOn) return;
+
+    slots.SA.innerHTML = S.shift ? '<span class="st-pill box">S</span>' : S.alpha ? '<span class="st-pill box">A</span>' : '';
+    const hasM = Math.abs(S.vars.M.re) >= 1e-12 || Math.abs(S.vars.M.im) >= 1e-12;
+    slots.M.textContent = hasM ? 'M' : '';
+    slots.SR.textContent = S.sto ? 'STO' : S.rcl ? 'RCL' : S.hyp ? 'HYP' : '';
+    slots.MODE.textContent = S.mode === 'COMP' ? '' : S.mode;
+    slots.ANG.innerHTML = `<span class="st-pill box">${S.angle}</span>`;
+    slots.FMT.textContent = S.engActive ? 'ENG' : (S.dispFmt === 'NORM' ? '' : S.dispFmt);
+    const hasCpxIm = S.mode === 'CMPLX' && Math.abs(S.lastCpx.im) >= 1e-12;
+    const isDisp = !!(S.progRun && S.progRun.awaitingDisp) || !!(S.fmlaRun && S.fmlaRun.outputs);
+    slots.DISP.textContent = isDisp ? (hasCpxIm ? 'R⇔I D' : 'Disp') : (hasCpxIm ? 'Re⇔Im' : '');
+
+    scL.classList.remove('on');
+    scR.classList.remove('on');
+
+    if (S.menu === 'MODE') {
+      lcdL1.textContent = S.menuPage === 0 ? '1:COMP 2:SD  3:REG' : '1:BASE 2:CMPLX 3:PRG';
+      setLine2(S.menuPage === 0 ? '▶ More [1-3]' : '◀ Back [1-3]', '', true); return;
+    }
+    if (S.menu === 'REG_SUB') {
+      lcdL1.textContent = S.menuPage === 0 ? '1:Lin 2:Log 3:Exp' : '1:Pwr 2:Inv 3:Quad';
+      setLine2('REG [1-3] ◀▶', '', true); return;
+    }
+    if (S.menu === 'PRGM_MODE') { lcdL1.textContent = '1:RUN 2:EDIT 3:CLR'; setLine2('PRGM [1-3]', '', true); return; }
+    if (S.menu === 'SETUP') { lcdL1.textContent = '1:Deg 2:Rad 3:Gra'; setLine2('4:Fix 5:Sci 6:Norm', '', true); return; }
+    if (S.menu === 'FIX_N' || S.menu === 'SCI_N') { lcdL1.textContent = S.menu === 'FIX_N' ? 'Fix 0~9?' : 'Sci 0~9?'; setLine2('Select 0-9', '', true); return; }
+    if (S.menu === 'PROG') { lcdL1.textContent = 'Prog 1 2 3 4'; setLine2('Run P1-P4 [1-4]', '', true); return; }
+    if (S.menu === 'FMLA') {
+      lcdL1.textContent = FORMULAS[S.fmlaIdx].name;
+      setLine2(S.menuBuf ? `No.${S.menuBuf}_` : '▲▼ / 01-17 [EXE]', '', true); return;
+    }
+    if (S.menu === 'CONST') {
+      lcdL1.textContent = CONSTANTS[S.constIdx].name;
+      setLine2(S.menuBuf ? `No.${S.menuBuf}_` : fmtNum(CONSTANTS[S.constIdx].val), '', !!S.menuBuf); return;
+    }
+    if (S.menu === 'CLR') { lcdL1.textContent = '1:Scl 2:Mode 3:All'; setLine2('CLR [1-3]', '', true); return; }
+    if (S.menu === 'DRG') { lcdL1.textContent = '1:°   2:r   3:g'; setLine2('DRG▶ [1-3]', '', true); return; }
+    if (S.menu === 'LOGIC') { lcdL1.textContent = S.menuPage === 0 ? '1:and 2:or  3:xor' : '1:xnor 2:Not 3:Neg'; setLine2('LOGIC [1-3] ◀▶', '', true); return; }
+    if (S.menu === 'SSUM') { lcdL1.textContent = S.menuPage === 0 ? '1:Σx² 2:Σx  3:n' : '1:Σy² 2:Σy  3:Σxy'; setLine2('S-SUM [1-3]', '', true); return; }
+    if (S.menu === 'SVAR') {
+      if (S.mode === 'SD') lcdL1.textContent = '1:x̄  2:xσn 3:xσn-1';
+      else if (S.regType === 'Quad') {
+        const pages = ['1:x̄  2:xσn 3:xσn-1', '1:ȳ  2:yσn 3:yσn-1', '1:A   2:B   3:C', '1:x̂1  2:x̂2  3:ŷ'];
+        lcdL1.textContent = pages[S.menuPage] || pages[0];
+      } else {
+        const pages = ['1:x̄  2:xσn 3:xσn-1', '1:ȳ  2:yσn 3:yσn-1', '1:A   2:B   3:r', '1:x̂   2:ŷ'];
+        lcdL1.textContent = pages[S.menuPage] || pages[0];
+      }
+      setLine2('S-VAR [1-3] ◀▶', '', true); return;
+    }
+    if (S.menu === 'PCMD') { lcdL1.textContent = S.menuPage === 0 ? '1:? 2:→ 3:: 4:◢' : '1:⇒ 2:= 3:≠ 4:>'; setLine2('P-CMD [1-4] ◀▶', '', true); return; }
+    if (S.fmlaRun && S.fmlaRun.outputs) {
+      const o = S.fmlaRun.outputs[S.fmlaRun.outIdx];
+      lcdL1.textContent = S.fmlaRun.fmla.name;
+      setLine2(fmtNum(o.val), o.lbl, false); return;
+    }
+
+    const leftStr = S.tokens.slice(0, S.cursor).map(t => t.display).join('');
+    const rightStr = S.tokens.slice(S.cursor).map(t => t.display).join('');
+    lcdL1.innerHTML = '';
+    const sL = document.createElement('span'); sL.textContent = leftStr;
+    const sC = document.createElement('span'); sC.className = S.insMode ? 'cur ins' : 'cur';
+    const sR = document.createElement('span'); sR.textContent = rightStr;
+    lcdL1.append(sL, sC, sR);
+
+    const cLeft = sC.offsetLeft, cRight = cLeft + sC.offsetWidth;
+    const vLeft = lcdL1.scrollLeft, vWidth = lcdL1.clientWidth;
+    if (cLeft < vLeft + 6) lcdL1.scrollLeft = Math.max(0, cLeft - 12);
+    else if (cRight > vLeft + vWidth - 6) lcdL1.scrollLeft = cRight - vWidth + 12;
+    if (lcdL1.scrollWidth > vWidth + 2) {
+      scL.classList.toggle('on', lcdL1.scrollLeft > 2);
+      scR.classList.toggle('on', lcdL1.scrollLeft + vWidth < lcdL1.scrollWidth - 2);
+    }
+
+    setLine2(S.resText, S.resVarLbl, S.resIsText);
+  }
+
+  // =========================================================================
+  // KEY HANDLER
+  // =========================================================================
+  function insertTok(tok) {
+    const isContOp = (tok.type === 'OP' && ['+', '−', '×', '÷', '^', 'P', 'C', '┘', '∠', '▶r∠θ', '▶a+bi', 'and', 'or', 'xor', 'xnor', '→', ':'].includes(tok.display)) || tok.type === 'POST';
+    if (S.hasResult && !isContOp) { S.tokens = []; S.cursor = 0; }
+    else if (S.hasResult && isContOp) { S.tokens = [T.sym('Ans')]; S.cursor = 1; }
+    S.hasResult = false; S.engActive = false;
+    if (S.insMode || S.cursor === S.tokens.length) S.tokens.splice(S.cursor, 0, tok);
+    else S.tokens[S.cursor] = tok;
+    S.cursor++;
+  }
+
+  function evalActiveIfNeeded() {
+    if (S.tokens.length && !S.hasResult) {
+      const { val } = evaluateInteractive(S.tokens);
+      S.ans = val; S.lastNum = val.re; S.lastCpx = val; S.hasResult = true;
+      S.resVarLbl = ''; S.resText = fmtNum(val.re); S.resIsText = false;
+    }
+    return S.lastCpx;
+  }
+
+  function clearMods() { S.shift = false; S.alpha = false; }
+
+  const VAR_MAP = { NEG: 'A', DMS: 'B', HYP: 'C', SIN: 'D', COS: 'E', TAN: 'F', RPAREN: 'X', COMMA: 'Y', MPLUS: 'M' };
+
+  function handleKey(k) {
+    haptic();
+    if (!S.powerOn) return;
+
+    if (S.menu === 'MODE') {
+      if (S.menuPage === 0) {
+        if (k === '1') { S.mode = 'COMP'; S.menu = null; }
+        else if (k === '2') { S.mode = 'SD'; S.menu = null; }
+        else if (k === '3') { S.menu = 'REG_SUB'; S.menuPage = 0; }
+        else if (k === 'AC') S.menu = null;
+      } else {
+        if (k === '1') { S.mode = 'BASE'; S.base = 10; S.baseVal = 0; S.resText = '0'; S.resVarLbl = 'd'; S.resIsText = false; S.menu = null; }
+        else if (k === '2') { S.mode = 'CMPLX'; S.menu = null; }
+        else if (k === '3') { S.menu = 'PRGM_MODE'; }
+        else if (k === 'AC') S.menu = null;
+      }
+      render(); return;
+    }
+    if (S.menu === 'REG_SUB') {
+      const pick = (S.menuPage === 0 ? { '1': 'Lin', '2': 'Log', '3': 'Exp' } : { '1': 'Pwr', '2': 'Inv', '3': 'Quad' })[k];
+      if (pick) { S.mode = 'REG'; S.regType = pick; S.menu = null; S.resText = pick; S.resVarLbl = ''; S.resIsText = true; }
+      else if (k === 'AC') S.menu = null;
+      render(); return;
+    }
+    if (S.menu === 'PRGM_MODE') {
+      if (k === '1') S.menu = 'PROG';
+      else if (k === '2') { S.menu = null; openProgModal(1); }
+      else if (k === '3') { S.progs = { ...DEFAULT_PROGS }; saveProgs(); S.menu = null; S.resText = 'PRGM Reset'; S.resIsText = true; }
+      else if (k === 'AC') S.menu = null;
+      render(); return;
+    }
+    if (S.menu === 'SETUP') {
+      if (k === '1') { S.angle = 'D'; S.menu = null; }
+      else if (k === '2') { S.angle = 'R'; S.menu = null; }
+      else if (k === '3') { S.angle = 'G'; S.menu = null; }
+      else if (k === '4') S.menu = 'FIX_N';
+      else if (k === '5') S.menu = 'SCI_N';
+      else if (k === '6') { S.dispFmt = 'NORM'; S.menu = null; }
+      else if (k === 'AC') S.menu = null;
+      render(); return;
+    }
+    if (S.menu === 'FIX_N' || S.menu === 'SCI_N') {
+      if (/^[0-9]$/.test(k)) { S.dispFmt = S.menu === 'FIX_N' ? 'FIX' : 'SCI'; S.dispDigits = Number(k); S.menu = null; S.resText = fmtNum(S.lastNum); S.resIsText = false; }
+      else if (k === 'AC') S.menu = null;
+      render(); return;
+    }
+    if (S.menu === 'PROG') { if (['1','2','3','4'].includes(k)) startProg(Number(k)); else if (k === 'AC') { S.menu = null; render(); } return; }
+    if (S.menu === 'FMLA') {
+      if (/^[0-9]$/.test(k)) {
+        S.menuBuf += k;
+        if (S.menuBuf.length === 2) {
+          const found = FORMULAS.findIndex(f => f.id === S.menuBuf);
+          if (found !== -1) S.fmlaIdx = found;
+          S.menuBuf = '';
+        }
+      } else if (k === 'EXE') {
+        const f = FORMULAS[S.fmlaIdx]; S.menu = null; S.menuBuf = '';
+        S.fmlaRun = { fmla: f, step: 0, vals: {}, outputs: null, outIdx: 0 };
+        S.tokens = []; S.cursor = 0; S.resVarLbl = ''; S.resText = `${f.prompts[0]}?`; S.resIsText = true;
+      } else if (k === 'AC') { S.menu = null; S.menuBuf = ''; }
+      render(); return;
+    }
+    if (S.menu === 'CONST') {
+      if (/^[0-9]$/.test(k)) {
+        S.menuBuf += k;
+        if (S.menuBuf.length === 2) {
+          const found = CONSTANTS.findIndex(c => c.id === S.menuBuf);
+          if (found !== -1) S.constIdx = found;
+          S.menuBuf = '';
+        }
+      } else if (k === 'EXE') { const c = CONSTANTS[S.constIdx]; insertTok(T.const(c.sym, c.val)); S.menu = null; S.menuBuf = ''; }
+      else if (k === 'AC') { S.menu = null; S.menuBuf = ''; }
+      render(); return;
+    }
+    if (S.menu === 'CLR') {
+      if (k === '1') { S.sdData = []; S.regData = []; S.menu = null; S.resText = 'Stat Clear'; S.resIsText = true; }
+      else if (k === '2') { S.mode = 'COMP'; S.angle = 'D'; S.dispFmt = 'NORM'; S.menu = null; S.resText = 'Mode Clear'; S.resIsText = true; }
+      else if (k === '3') {
+        Object.keys(S.vars).forEach(v => S.vars[v] = zeroCpx()); S.sdData = []; S.regData = [];
+        S.mode = 'COMP'; S.angle = 'D'; S.dispFmt = 'NORM'; S.ans = zeroCpx(); S.lastNum = 0; S.lastCpx = zeroCpx();
+        S.tokens = []; S.cursor = 0; S.menu = null; S.resVarLbl = ''; S.resText = 'Reset All'; S.resIsText = true;
+      } else if (k === 'AC') S.menu = null;
+      render(); return;
+    }
+    if (S.menu === 'DRG') {
+      if (k === '1') { insertTok(T.post('°')); S.menu = null; }
+      else if (k === '2') { insertTok(T.post('ʳ')); S.menu = null; }
+      else if (k === '3') { insertTok(T.post('ᵍ')); S.menu = null; }
+      else if (k === 'AC') S.menu = null;
+      render(); return;
+    }
+    if (S.menu === 'LOGIC') {
+      const pick = (S.menuPage === 0 ? { '1': T.op('and'), '2': T.op('or'), '3': T.op('xor') } : { '1': T.op('xnor'), '2': T.op('Not '), '3': T.op('Neg ') })[k];
+      if (pick) { insertTok(pick); S.menu = null; } else if (k === 'AC') S.menu = null;
+      render(); return;
+    }
+    if (S.menu === 'SSUM') {
+      try {
+        const st = S.mode === 'SD' ? calcSDStats() : calcREGStats();
+        let v = null;
+        if (S.menuPage === 0) { if (k === '1') v = st.sx2; else if (k === '2') v = st.sx; else if (k === '3') v = st.n; }
+        else { if (k === '1') v = st.sy2; else if (k === '2') v = st.sy; else if (k === '3') v = st.sxy; }
+        if (v !== null) { S.ans = C.of(v); S.lastNum = v; S.lastCpx = S.ans; S.resText = fmtNum(v); S.resVarLbl = ''; S.resIsText = false; S.hasResult = true; S.menu = null; }
+        else if (k === 'AC') S.menu = null;
+      } catch (_) { S.resText = 'Math ERROR'; S.resIsText = true; S.menu = null; }
+      render(); return;
+    }
+    if (S.menu === 'SVAR') {
+      try {
+        let v = null;
+        if (S.mode === 'SD') {
+          const st = calcSDStats();
+          if (k === '1') v = st.mean; else if (k === '2') v = st.sPop; else if (k === '3') v = st.sSam;
+        } else {
+          const st = calcREGStats();
+          if (S.menuPage === 0) { if (k === '1') v = st.xbar; else if (k === '2') v = st.xsPop; else if (k === '3') v = st.xsSam; }
+          else if (S.menuPage === 1) { if (k === '1') v = st.ybar; else if (k === '2') v = st.ysPop; else if (k === '3') v = st.ysSam; }
+          else if (S.menuPage === 2) {
+            if (k === '1') v = st.A;
+            else if (k === '2') v = st.B;
+            else if (k === '3') v = S.regType === 'Quad' ? st.C : st.r;
+          } else if (S.menuPage === 3) {
+            const x = C.real(evalActiveIfNeeded());
+            if (S.regType === 'Quad') {
+              if (k === '1' || k === '2') {
+                const disc = st.B * st.B - 4 * st.C * (st.A - x);
+                if (st.C === 0 || disc < 0) throw new Error('Math ERROR');
+                v = k === '1' ? (-st.B + Math.sqrt(disc)) / (2 * st.C) : (-st.B - Math.sqrt(disc)) / (2 * st.C);
+              } else if (k === '3') {
+                v = st.A + st.B * x + st.C * x * x;
+              }
+            } else {
+              if (k === '1') {
+                if (S.regType === 'Lin') v = (x - st.A) / st.B;
+                else if (S.regType === 'Log') v = Math.exp((x - st.A) / st.B);
+                else if (S.regType === 'Exp') { if (x <= 0) throw new Error('Math ERROR'); v = (Math.log(x) - st.rawA) / st.B; }
+                else if (S.regType === 'Pwr') { if (x <= 0) throw new Error('Math ERROR'); v = Math.exp((Math.log(x) - st.rawA) / st.B); }
+                else if (S.regType === 'Inv') { if (x - st.A === 0) throw new Error('Math ERROR'); v = st.B / (x - st.A); }
+              } else if (k === '2') {
+                if (S.regType === 'Lin') v = st.A + st.B * x;
+                else if (S.regType === 'Log') { if (x <= 0) throw new Error('Math ERROR'); v = st.A + st.B * Math.log(x); }
+                else if (S.regType === 'Exp') v = st.A * Math.exp(st.B * x);
+                else if (S.regType === 'Pwr') { if (x <= 0) throw new Error('Math ERROR'); v = st.A * Math.pow(x, st.B); }
+                else if (S.regType === 'Inv') { if (x === 0) throw new Error('Math ERROR'); v = st.A + st.B / x; }
+              }
+            }
+          }
+        }
+        if (v !== null) { S.ans = C.of(v); S.lastNum = v; S.lastCpx = S.ans; S.resText = fmtNum(v); S.resVarLbl = ''; S.resIsText = false; S.hasResult = true; S.menu = null; }
+        else if (k === 'AC') S.menu = null;
+      } catch (_) { S.resText = 'Math ERROR'; S.resIsText = true; S.menu = null; }
+      render(); return;
+    }
+    if (S.menu === 'PCMD') {
+      const pick = (S.menuPage === 0 ? { '1': '?', '2': '→', '3': ':', '4': '◢' } : { '1': '⇒', '2': '=', '3': '≠', '4': '>' })[k];
+      if (pick) { insertTok(T.op(pick)); S.menu = null; } else if (k === 'AC') S.menu = null;
+      render(); return;
+    }
+
+    if (S.sto) {
+      S.sto = false;
+      if (VAR_MAP[k]) {
+        try {
+          const val = evalActiveIfNeeded(), v = VAR_MAP[k];
+          S.vars[v] = val; S.resVarLbl = `${v}=`; S.resText = fmtNum(val.re); S.resIsText = false;
+        } catch (e) { S.resText = e.message || 'Syntax ERROR'; S.resIsText = true; }
+        render(); return;
+      }
+    }
+    if (S.rcl) {
+      S.rcl = false;
+      if (VAR_MAP[k]) {
+        const v = VAR_MAP[k];
+        const val = S.vars[v];
+        S.lastNum = val.re; S.lastCpx = val; S.cpxShowIm = false;
+        S.resVarLbl = `${v}=`; S.resText = fmtNum(val.re); S.resIsText = false;
+        render(); return;
+      }
+    }
+
+    if (S.mode === 'BASE' && S.base === 16 && !S.shift && !S.alpha && ['NEG','DMS','HYP','SIN','COS','TAN'].includes(k)) {
+      insertTok(T.sym(VAR_MAP[k])); render(); return;
+    }
+    if (S.alpha && VAR_MAP[k]) { insertTok(T.sym(VAR_MAP[k])); clearMods(); render(); return; }
+    if (S.alpha && k === 'LN') { insertTok(T.sym('e')); clearMods(); render(); return; }
+
+    if (S.progRun && S.progRun.awaitingDisp && k === 'EXE' && !S.shift) { S.progRun.awaitingDisp = false; stepProg(); return; }
+    if (S.fmlaRun && S.fmlaRun.outputs && k === 'EXE') {
+      S.fmlaRun.outIdx++;
+      if (S.fmlaRun.outIdx >= S.fmlaRun.outputs.length) { S.fmlaRun = null; S.tokens = []; S.cursor = 0; S.resVarLbl = ''; }
+      render(); return;
+    }
+
+    switch (k) {
+      case '0': if (S.shift) insertTok(T.pre('Rnd ')); else insertTok(T.char('0')); clearMods(); break;
+      case '1': if (S.shift && (S.mode === 'SD' || S.mode === 'REG')) { S.menu = 'SSUM'; S.menuPage = 0; } else insertTok(T.char('1')); clearMods(); break;
+      case '2': if (S.shift && (S.mode === 'SD' || S.mode === 'REG')) { S.menu = 'SVAR'; S.menuPage = 0; } else insertTok(T.char('2')); clearMods(); break;
+      case '3': if (S.shift) { S.menu = 'PCMD'; S.menuPage = 0; } else insertTok(T.char('3')); clearMods(); break;
+      case '4': case '5': case '6': case '8': insertTok(T.char(k)); clearMods(); break;
+      case '7': if (S.shift) { S.menu = 'CONST'; S.menuBuf = ''; } else insertTok(T.char('7')); clearMods(); break;
+      case '9': if (S.shift) S.menu = 'CLR'; else insertTok(T.char('9')); clearMods(); break;
+      case 'DOT': insertTok(S.shift ? T.ran() : T.char('.')); clearMods(); break;
+      case 'EXP': insertTok(S.shift ? T.sym('π') : T.exp()); clearMods(); break;
+      case 'ADD': if (S.shift) insertTok(S.mode === 'CMPLX' ? T.op('▶r∠θ') : T.call('Pol(')); else insertTok(T.op('+')); clearMods(); break;
+      case 'SUB': if (S.shift) insertTok(S.mode === 'CMPLX' ? T.op('▶a+bi') : T.call('Rec(')); else insertTok(T.op('−')); clearMods(); break;
+      case 'MUL': insertTok(S.shift ? T.op('P') : T.op('×')); clearMods(); break;
+      case 'DIV': insertTok(S.shift ? T.op('C') : T.op('÷')); clearMods(); break;
+      case 'LPAREN': if (S.shift) insertTok(S.mode === 'CMPLX' ? T.pre('arg ') : T.post('%')); else insertTok(T.op('(')); clearMods(); break;
+      case 'RPAREN': insertTok(S.shift ? T.pre('Abs ') : T.op(')')); clearMods(); break;
+      case 'COMMA': if (S.shift) insertTok(S.mode === 'CMPLX' ? T.pre('Conjg ') : T.op(';')); else insertTok(T.op(',')); clearMods(); break;
+      case 'NEG': insertTok(S.shift && S.mode === 'CMPLX' ? T.op('∠') : T.op('−')); clearMods(); break;
+      case 'SQRT': insertTok(T.pre('√')); clearMods(); break;
+      case 'SQR': if (S.mode === 'BASE') { S.base = 10; S.resText = fmtBaseN(S.baseVal); S.resVarLbl = 'd'; } else insertTok(T.post('²')); clearMods(); break;
+      case 'CUBE': insertTok(S.shift ? T.pre('³√') : T.post('³')); clearMods(); break;
+      case 'INV': if (S.mode === 'BASE') { S.menu = 'LOGIC'; S.menuPage = 0; } else insertTok(S.shift ? T.post('!') : T.post('⁻¹')); clearMods(); break;
+      case 'POW': if (S.mode === 'BASE') { S.base = 16; S.resText = fmtBaseN(S.baseVal); S.resVarLbl = 'h'; } else insertTok(S.shift ? T.op('ˣ√') : T.op('^')); clearMods(); break;
+      case 'LOG': if (S.mode === 'BASE') { S.base = 2; S.resText = fmtBaseN(S.baseVal); S.resVarLbl = 'b'; } else insertTok(S.shift ? T.pre('10^') : T.pre('log ')); clearMods(); break;
+      case 'LN': if (S.mode === 'BASE') { S.base = 8; S.resText = fmtBaseN(S.baseVal); S.resVarLbl = 'o'; } else insertTok(S.shift ? T.pre('e^') : T.pre('ln ')); clearMods(); break;
+      case 'HYP': S.hyp = !S.hyp; clearMods(); break;
+      case 'SIN': if (S.hyp) { insertTok(T.pre(S.shift ? 'sinh⁻¹ ' : 'sinh ')); S.hyp = false; } else insertTok(T.pre(S.shift ? 'sin⁻¹ ' : 'sin ')); clearMods(); break;
+      case 'COS': if (S.hyp) { insertTok(T.pre(S.shift ? 'cosh⁻¹ ' : 'cosh ')); S.hyp = false; } else insertTok(T.pre(S.shift ? 'cos⁻¹ ' : 'cos ')); clearMods(); break;
+      case 'TAN': if (S.hyp) { insertTok(T.pre(S.shift ? 'tanh⁻¹ ' : 'tanh ')); S.hyp = false; } else insertTok(T.pre(S.shift ? 'tan⁻¹ ' : 'tan ')); clearMods(); break;
+      case 'ENG':
+        if (S.mode === 'CMPLX' && !S.shift) {
+          insertTok(T.sym('i'));
+        } else {
+          const v = S.lastNum;
+          if (v !== 0 && Number.isFinite(v)) {
+            let nextExp = !S.engActive ? Math.floor(Math.log10(Math.abs(v)) / 3) * 3 : (S.engExp + (S.shift ? 3 : -3));
+            const mant = v / Math.pow(10, nextExp);
+            if (Math.abs(mant) >= 1e-6 && Math.abs(mant) < 1e10 && Math.abs(nextExp) <= 99) {
+              S.engActive = true;
+              S.engExp = nextExp;
+              S.resText = `${fmtFixedNoExp(Number(mant.toPrecision(8)), 8)}×10^${S.engExp}`;
+              S.resVarLbl = ''; S.resIsText = false;
+            }
+          }
+        }
+        clearMods(); break;
+      case 'DMS':
+        if (S.hasResult || !S.tokens.length) { S.dmsState = !S.dmsState; S.resText = S.dmsState ? fmtDMS(S.lastNum) : fmtNum(S.lastNum); S.resIsText = false; }
+        else insertTok(T.post('°'));
+        clearMods(); break;
+      case 'FRAC':
+        if (S.hasResult || !S.tokens.length) {
+          const f = toFraction(S.lastNum);
+          if (f) {
+            if (S.shift) {
+              S.resText = `${f.num}┘${f.den}`;
+            } else if (Math.abs(f.num) > f.den) {
+              S.fracState = (S.fracState + 1) % 3;
+              if (S.fracState === 0) S.resText = fmtNum(S.lastNum);
+              else if (S.fracState === 1) S.resText = `${Math.trunc(f.num / f.den)}┘${Math.abs(f.num % f.den)}┘${f.den}`;
+              else S.resText = `${f.num}┘${f.den}`;
+            } else {
+              S.fracState = (S.fracState + 1) % 2;
+              S.resText = S.fracState === 0 ? fmtNum(S.lastNum) : `${f.num}┘${f.den}`;
+            }
+            S.resIsText = false;
+          }
+        } else insertTok(T.op('┘'));
+        clearMods(); break;
+      case 'RCL': if (S.shift) { S.sto = true; S.rcl = false; } else { S.rcl = true; S.sto = false; } clearMods(); break;
+      case 'MPLUS':
+        if (S.mode === 'SD') {
+          try {
+            const parts = S.tokens.map(t => t.display).join('').split(';');
+            const x = C.real(evaluateTokens(stringToTokens(parts[0])).val);
+            const f = parts[1] ? C.real(evaluateTokens(stringToTokens(parts[1])).val) : 1;
+            if (S.shift) { const idx = S.sdData.findIndex(d => Math.abs(d.x - x) < 1e-11); if (idx >= 0) S.sdData.splice(idx, 1); }
+            else S.sdData.push({ x, f });
+            S.tokens = []; S.cursor = 0; S.hasResult = true;
+            S.resVarLbl = 'n='; S.resText = String(S.sdData.reduce((a, b) => a + b.f, 0)); S.resIsText = false;
+          } catch (_) { S.resText = 'Syntax ERROR'; S.resIsText = true; }
+        } else if (S.mode === 'REG') {
+          try {
+            const [xy, fPart] = S.tokens.map(t => t.display).join('').split(';');
+            const [xs, ys] = xy.split(',');
+            if (!ys) throw new Error('Syntax ERROR');
+            const x = C.real(evaluateTokens(stringToTokens(xs)).val), y = C.real(evaluateTokens(stringToTokens(ys)).val);
+            const f = fPart ? C.real(evaluateTokens(stringToTokens(fPart)).val) : 1;
+            if (S.shift) { const idx = S.regData.findIndex(d => Math.abs(d.x - x) < 1e-11 && Math.abs(d.y - y) < 1e-11); if (idx >= 0) S.regData.splice(idx, 1); }
+            else S.regData.push({ x, y, f });
+            S.tokens = []; S.cursor = 0; S.hasResult = true;
+            S.resVarLbl = 'n='; S.resText = String(S.regData.reduce((a, b) => a + b.f, 0)); S.resIsText = false;
+          } catch (_) { S.resText = 'Syntax ERROR'; S.resIsText = true; }
+        } else {
+          try {
+            const val = evalActiveIfNeeded();
+            S.vars.M = S.shift ? C.sub(S.vars.M, val) : C.add(S.vars.M, val);
+            S.resVarLbl = ''; S.resText = fmtNum(val.re); S.resIsText = false;
+          } catch (e) { S.resText = e.message || 'Syntax ERROR'; S.resIsText = true; }
+        }
+        clearMods(); break;
+      case 'ANS': if (S.shift) S.menu = 'DRG'; else insertTok(T.sym('Ans')); clearMods(); break;
+      case 'PROG': if (S.shift) { S.menu = null; S.progRun = null; S.fmlaRun = null; S.resVarLbl = ''; } else S.menu = 'PROG'; clearMods(); break;
+      case 'FMLA': S.menu = 'FMLA'; S.menuBuf = ''; clearMods(); break;
+      case 'DEL': if (S.shift) S.insMode = !S.insMode; else if (S.cursor > 0) { S.tokens.splice(S.cursor - 1, 1); S.cursor--; S.hasResult = false; } clearMods(); break;
+      case 'AC':
+        if (S.shift) { S.powerOn = false; clearMods(); render(); return; }
+        S.tokens = []; S.cursor = 0; S.resText = S.mode === 'BASE' ? fmtBaseN(0) : '0';
+        S.resVarLbl = S.mode === 'BASE' ? baseLbl() : '';
+        S.resIsText = false; S.sto = false; S.rcl = false; S.hyp = false; S.insMode = false;
+        S.progRun = null; S.fmlaRun = null; S.menu = null; S.menuBuf = ''; S.hasResult = false; S.engActive = false;
+        clearMods(); break;
+      case 'EXE':
+        if (S.shift && S.mode === 'CMPLX') {
+          S.cpxShowIm = !S.cpxShowIm;
+          if (S.cpxPolarOut) { S.resVarLbl = S.cpxShowIm ? '∠' : ''; S.resText = fmtNum(S.cpxShowIm ? C.arg(S.lastCpx) : C.abs(S.lastCpx)); }
+          else { S.resVarLbl = ''; S.resText = S.cpxShowIm ? `${fmtNum(S.lastCpx.im)}i` : fmtNum(S.lastCpx.re); }
+          S.resIsText = false; clearMods(); render(); return;
+        }
+        if (S.fmlaRun) {
+          try {
+            const pName = S.fmlaRun.fmla.prompts[S.fmlaRun.step];
+            S.fmlaRun.vals[pName] = S.tokens.length ? C.real(evaluateTokens(S.tokens).val) : 0;
+            S.fmlaRun.step++; S.tokens = []; S.cursor = 0;
+            if (S.fmlaRun.step < S.fmlaRun.fmla.prompts.length) { S.resVarLbl = ''; S.resText = `${S.fmlaRun.fmla.prompts[S.fmlaRun.step]}?`; S.resIsText = true; }
+            else { S.fmlaRun.outputs = S.fmlaRun.fmla.run(S.fmlaRun.vals); S.fmlaRun.outIdx = 0; S.ans = C.of(S.fmlaRun.outputs[0].val); S.lastNum = S.ans.re; S.lastCpx = S.ans; }
+          } catch (_) { S.resVarLbl = ''; S.resText = 'Math ERROR'; S.resIsText = true; S.fmlaRun = null; }
+          clearMods(); render(); return;
+        }
+        if (S.progRun && S.progRun.awaitingInput) {
+          try {
+            if (S.tokens.length) {
+              S.vars[S.progRun.inputVar] = evaluateTokens(S.tokens, S.mode === 'CMPLX').val;
+            }
+            S.progRun.awaitingInput = false; S.progRun.ip++; S.tokens = []; S.cursor = 0; stepProg();
+          } catch (_) { S.progRun = null; S.resText = 'Syntax ERROR'; S.resIsText = true; }
+          clearMods(); render(); return;
+        }
+        if (!S.tokens.length) return;
+        try {
+          const { val, outFmt, isBase, varLbl } = evaluateInteractive(S.tokens);
+          if (isBase) {
+            S.baseVal = val.re | 0; S.ans = val; S.lastNum = val.re; S.lastCpx = val; S.hasResult = true;
+            S.resVarLbl = baseLbl(); S.resText = fmtBaseN(S.baseVal); S.resIsText = false;
+          } else {
+            S.ans = val; S.lastNum = val.re; S.lastCpx = val; S.hasResult = true;
+            S.fracState = 0; S.dmsState = false; S.engActive = false; S.cpxShowIm = false;
+            S.cpxPolarOut = (outFmt === '▶r∠θ'); S.resVarLbl = varLbl || '';
+            S.resText = S.cpxPolarOut ? fmtNum(C.abs(val)) : fmtNum(val.re); S.resIsText = false;
+          }
+          S.history.push({
+            tokens: [...S.tokens],
+            resText: S.resText,
+            resVarLbl: S.resVarLbl,
+            resIsText: S.resIsText,
+            lastNum: S.lastNum,
+            lastCpx: { ...S.lastCpx }
+          });
+          if (S.history.length > 30) S.history.shift();
+          S.histIdx = S.history.length;
+        } catch (e) {
+          S.resVarLbl = ''; S.resText = e.message === 'Math ERROR' ? 'Math ERROR' : 'Syntax ERROR'; S.resIsText = true; S.hasResult = false;
+        }
+        clearMods(); break;
+    }
+    render();
+  }
+
+  // =========================================================================
+  // EVENTS, KEYBOARD SHORTCUTS & MODAL
+  // =========================================================================
+  const CMOS_KEY = 'casio_fx50fh2_cmos_v1';
+  function loadCMOS() {
+    try {
+      const raw = localStorage.getItem(CMOS_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (d && d.vars && typeof d.vars === 'object') {
+        ['A','B','C','D','E','F','X','Y','M'].forEach(k => {
+          const v = d.vars[k];
+          if (v && Number.isFinite(v.re) && Number.isFinite(v.im)) {
+            S.vars[k] = { re: v.re, im: v.im };
+          }
+        });
+      }
+      if (d && d.ans && Number.isFinite(d.ans.re) && Number.isFinite(d.ans.im)) {
+        S.ans = { re: d.ans.re, im: d.ans.im };
+      }
+      if (d && Number.isFinite(d.lastNum)) S.lastNum = d.lastNum;
+      if (d && d.lastCpx && Number.isFinite(d.lastCpx.re) && Number.isFinite(d.lastCpx.im)) {
+        S.lastCpx = { re: d.lastCpx.re, im: d.lastCpx.im };
+      }
+      if (d && ['COMP','SD','REG','BASE','CMPLX'].includes(d.mode)) S.mode = d.mode;
+      if (d && ['Lin','Log','Exp','Pwr','Inv','Quad'].includes(d.regType)) S.regType = d.regType;
+      if (d && ['D','R','G'].includes(d.angle)) S.angle = d.angle;
+      if (d && ['NORM','FIX','SCI'].includes(d.dispFmt)) S.dispFmt = d.dispFmt;
+      if (d && Number.isInteger(d.dispDigits) && d.dispDigits >= 0 && d.dispDigits <= 9) {
+        S.dispDigits = d.dispDigits;
+      }
+    } catch (_) {}
+  }
+  function saveCMOS() {
+    try {
+      localStorage.setItem(CMOS_KEY, JSON.stringify({
+        vars: S.vars,
+        ans: S.ans,
+        lastNum: S.lastNum,
+        lastCpx: S.lastCpx,
+        mode: S.mode,
+        regType: S.regType,
+        angle: S.angle,
+        dispFmt: S.dispFmt,
+        dispDigits: S.dispDigits
+      }));
+    } catch (_) {}
+  }
+
+  document.querySelectorAll('[data-key]').forEach(b => {
+    b.addEventListener('click', e => {
+      e.preventDefault();
+      handleKey(b.dataset.key);
+      saveCMOS();
+    });
+  });
+
+  document.querySelectorAll('[data-act]').forEach(b => {
+    b.addEventListener('click', e => {
+      e.preventDefault();
+      handleAction(b.dataset.act);
+      saveCMOS();
+    });
+  });
+
+  function handleAction(a) {
+    haptic();
+    if (a === 'on') {
+      S.powerOn = true; S.tokens = []; S.cursor = 0;
+      S.resText = S.mode === 'BASE' ? fmtBaseN(0) : '0'; S.resVarLbl = S.mode === 'BASE' ? baseLbl() : '';
+      S.resIsText = false; S.menu = null; S.menuBuf = ''; S.progRun = null; S.fmlaRun = null;
+      S.hyp = false; S.sto = false; S.rcl = false; S.hasResult = false; S.engActive = false;
+      clearMods(); render(); return;
+    }
+    if (!S.powerOn) return;
+    if (a === 'shift') { S.shift = !S.shift; S.alpha = false; }
+    else if (a === 'alpha') { S.alpha = !S.alpha; S.shift = false; }
+    else if (a === 'mode') { S.menuPage = 0; S.menuBuf = ''; S.menu = S.shift ? 'SETUP' : (S.menu === 'MODE' ? null : 'MODE'); clearMods(); }
+    else if (a === 'left') {
+      if (['MODE','REG_SUB','LOGIC','SSUM','SVAR','PCMD'].includes(S.menu)) {
+        if (S.menu === 'SSUM' && S.mode === 'SD') return;
+        const maxP = S.menu === 'SVAR' && S.mode === 'REG' ? 4 : 2;
+        S.menuPage = (S.menuPage - 1 + maxP) % maxP;
+      } else { S.hasResult = false; if (S.cursor > 0) S.cursor--; }
+    }
+    else if (a === 'right') {
+      if (['MODE','REG_SUB','LOGIC','SSUM','SVAR','PCMD'].includes(S.menu)) {
+        if (S.menu === 'SSUM' && S.mode === 'SD') return;
+        const maxP = S.menu === 'SVAR' && S.mode === 'REG' ? 4 : 2;
+        S.menuPage = (S.menuPage + 1) % maxP;
+      } else { S.hasResult = false; if (S.cursor < S.tokens.length) S.cursor++; }
+    }
+    else if (a === 'up') {
+      if (S.menu === 'FMLA') { S.menuBuf = ''; S.fmlaIdx = (S.fmlaIdx - 1 + FORMULAS.length) % FORMULAS.length; }
+      else if (S.menu === 'CONST') { S.menuBuf = ''; S.constIdx = (S.constIdx - 1 + CONSTANTS.length) % CONSTANTS.length; }
+      else if (S.history.length && S.histIdx > 0) {
+        S.histIdx--;
+        const h = S.history[S.histIdx];
+        S.tokens = [...h.tokens]; S.cursor = S.tokens.length;
+        S.resText = h.resText; S.resVarLbl = h.resVarLbl; S.resIsText = h.resIsText;
+        S.lastNum = h.lastNum; S.lastCpx = { ...h.lastCpx }; S.hasResult = false;
+      }
+    }
+    else if (a === 'down') {
+      if (S.menu === 'FMLA') { S.menuBuf = ''; S.fmlaIdx = (S.fmlaIdx + 1) % FORMULAS.length; }
+      else if (S.menu === 'CONST') { S.menuBuf = ''; S.constIdx = (S.constIdx + 1) % CONSTANTS.length; }
+      else if (S.history.length && S.histIdx < S.history.length - 1) {
+        S.histIdx++;
+        const h = S.history[S.histIdx];
+        S.tokens = [...h.tokens]; S.cursor = S.tokens.length;
+        S.resText = h.resText; S.resVarLbl = h.resVarLbl; S.resIsText = h.resIsText;
+        S.lastNum = h.lastNum; S.lastCpx = { ...h.lastCpx }; S.hasResult = false;
+      }
+    }
+    render();
+  }
+
+  // Duplicate listener removed (handled above with saveCMOS)
+
+  window.addEventListener('keydown', e => {
+    if (progModal.classList.contains('open')) return;
+    const keyMap = {
+      '0': '0', '1': '1', '2': '2', '3': '3', '4': '4',
+      '5': '5', '6': '6', '7': '7', '8': '8', '9': '9',
+      '.': 'DOT', '+': 'ADD', '-': 'SUB', '*': 'MUL', '/': 'DIV',
+      '(': 'LPAREN', ')': 'RPAREN', '^': 'POW', ',': 'COMMA',
+      'Enter': 'EXE', '=': 'EXE', 'Backspace': 'DEL', 'Escape': 'AC'
+    };
+    const actMap = { 'ArrowUp': 'up', 'ArrowDown': 'down', 'ArrowLeft': 'left', 'ArrowRight': 'right' };
+    if (keyMap[e.key]) { e.preventDefault(); handleKey(keyMap[e.key]); }
+    else if (actMap[e.key]) { e.preventDefault(); handleAction(actMap[e.key]); }
+  });
+
+  const progModal = document.getElementById('progModal');
+  const progText = document.getElementById('progText');
+  const progBytes = document.getElementById('progBytes');
+  let curSlot = 1;
+
+  function openProgModal(slot = 1) {
+    curSlot = slot;
+    document.querySelectorAll('.m-tab').forEach(t => t.classList.toggle('active', Number(t.dataset.slot) === slot));
+    progText.value = S.progs[slot] || '';
+    progBytes.textContent = `${progText.value.length} bytes`;
+    progModal.classList.add('open');
+  }
+
+  document.getElementById('mClose').addEventListener('click', () => progModal.classList.remove('open'));
+  progText.addEventListener('input', () => { progBytes.textContent = `${progText.value.length} bytes`; });
+  document.querySelectorAll('.m-tab').forEach(t => {
+    t.addEventListener('click', () => { S.progs[curSlot] = progText.value; saveProgs(); openProgModal(Number(t.dataset.slot)); });
+  });
+  document.getElementById('progToks').addEventListener('click', e => {
+    const tok = e.target.dataset.t;
+    if (!tok) return;
+    const s = progText.selectionStart, en = progText.selectionEnd;
+    progText.value = progText.value.slice(0, s) + tok + progText.value.slice(en);
+    progText.focus();
+    progText.selectionStart = progText.selectionEnd = s + tok.length;
+    progBytes.textContent = `${progText.value.length} bytes`;
+  });
+  document.getElementById('mSave').addEventListener('click', () => {
+    S.progs[curSlot] = progText.value; saveProgs();
+    progBytes.textContent = 'Saved!';
+    setTimeout(() => { progBytes.textContent = `${progText.value.length} bytes`; }, 700);
+  });
+  document.getElementById('mRun').addEventListener('click', () => {
+    S.progs[curSlot] = progText.value; saveProgs();
+    progModal.classList.remove('open');
+    startProg(curSlot);
+  });
+
+  // Native iOS/iPadOS touch feel & gesture lock
+  document.addEventListener('touchstart', () => {}, { passive: true });
+  document.addEventListener('gesturestart', e => e.preventDefault());
+
+  // Install-as-App (A2HS) pill & guide modal
+  const installPill = document.getElementById('installPill');
+  const installBtn = document.getElementById('installBtn');
+  const installDismiss = document.getElementById('installDismiss');
+  const installModal = document.getElementById('installModal');
+  const installClose = document.getElementById('installClose');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  let deferredInstallPrompt = null;
+
+  if (!isStandalone && !localStorage.getItem('casio_fx50fh2_hide_a2hs')) {
+    installPill.classList.remove('hidden');
+  }
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (!isStandalone && !localStorage.getItem('casio_fx50fh2_hide_a2hs')) {
+      installPill.classList.remove('hidden');
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installPill.classList.add('hidden');
+    installModal.classList.remove('open');
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch (_) {}
+      deferredInstallPrompt = null;
+      installPill.classList.add('hidden');
+    } else {
+      installModal.classList.add('open');
+    }
+  });
+
+  installDismiss.addEventListener('click', () => {
+    installPill.classList.add('hidden');
+    try { localStorage.setItem('casio_fx50fh2_hide_a2hs', '1'); } catch (_) {}
+  });
+
+  installClose.addEventListener('click', () => installModal.classList.remove('open'));
+  installModal.addEventListener('click', e => {
+    if (e.target === installModal) installModal.classList.remove('open');
+  });
+
+  // Register offline Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  loadCMOS();
+  render();
+})();
+</script>
+</body>
+</html>
